@@ -5379,37 +5379,105 @@ $('cN').onchange=e=>{S.cfg.n=Math.max(1,Math.min(20,+e.target.value||20));save()
   };
   function makeContadosRows(f,d,count){const a=store(f),h=holders3(f);return d.nums.slice(0,count).map((raw,i)=>rowData(f,d,i,h,a));}
   const ctFileBase=(f,d,ext)=>zipSafeName(`Regalo Contado Sale Si o Si - ${f.title} - ${d.name} - ${d.date}`)+'.'+ext;
+  /* Exportación de Contados: misma identidad visual y misma estructura base
+     que el informe general. Solo cambian la leyenda y las columnas propias. */
   function contadosJpg(f,d,rows){
-    const st=ST(),scale=2,headers=['#','Nº Sorteo','Nº Bono','Apellido','Nombre','Domicilio','Situación','Localidad'];
-    const values=rows.map(r=>[r.pos,r.num||'—',r.bono||'—',r.p?r.p.ape:'',r.p?r.p.nom:'',r.p?r.p.dom:'',r.p?r.p.sit:'',r.p?r.p.loc:'']);
-    const ctxMeasure=document.createElement('canvas').getContext('2d'),font=`${st.font},Carlito,Arial,sans-serif`,widths=[34,74,74,115,105,185,90,100];
-    ctxMeasure.font=`italic ${st.size}px ${font}`;
-    values.forEach(row=>row.forEach((value,i)=>{widths[i]=Math.max(widths[i],Math.min(250,Math.ceil(ctxMeasure.measureText(String(value??'')).width)+14));}));
-    const x=[0];widths.forEach(w=>x.push(x[x.length-1]+w));const W=x[x.length-1],top=112,headH=24,rowH=22,H=top+headH+Math.max(rows.length,1)*rowH+14;
-    const canvas=document.createElement('canvas');canvas.width=W*scale;canvas.height=H*scale;const c=canvas.getContext('2d');c.scale(scale,scale);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.textBaseline='middle';
-    c.fillStyle='#000';c.font=`bold 22px ${font}`;c.fillText('Regalo Contado Sale Si o Si',4,20);
-    c.font=`italic 15px ${font}`;c.fillText(f.title,4,46);c.font=`12px ${font}`;c.fillText('Quiniela: '+d.name,4,68);c.fillText('Fecha: '+fdate(d.date),4,87);
-    if(logoImg){const z=Math.min(62/logoImg.width,58/logoImg.height);c.drawImage(logoImg,W-8-logoImg.width*z,8,logoImg.width*z,logoImg.height*z);}
-    c.strokeStyle='#000';c.lineWidth=1;[34,57,76,99].forEach(y=>{c.beginPath();c.moveTo(0,y+.5);c.lineTo(W,y+.5);c.stroke();});
-    c.fillStyle=st.head;c.fillRect(0,top,W,headH);c.fillStyle=lum(st.head)>.6?'#000':'#fff';c.font=`bold ${st.size+1}px ${font}`;
-    headers.forEach((v,i)=>{c.textAlign=i<3?'center':'left';c.fillText(v,i<3?(x[i]+x[i+1])/2:x[i]+5,top+headH/2);});
-    rows.forEach((r,i)=>{const y=top+headH+i*rowH;if(st.zebra&&i%2){c.fillStyle='#f2f2f2';c.fillRect(0,y,W,rowH);}c.strokeStyle='#bfbfbf';c.lineWidth=.6;c.beginPath();c.moveTo(0,y+rowH-.5);c.lineTo(W,y+rowH-.5);c.stroke();x.forEach(xx=>{c.beginPath();c.moveTo(xx+.3,y);c.lineTo(xx+.3,y+rowH);c.stroke();});
-      const row=values[i],mid=y+rowH/2+1;c.font=`${st.size}px ${font}`;c.fillStyle=r.eligible?'#000':'#b00000';row.forEach((v,j)=>{if(j<3){c.textAlign='center';c.fillText(String(v??''),(x[j]+x[j+1])/2,mid);}else{c.textAlign='left';c.fillText(String(v??''),x[j]+5,mid);}});
+    const st=ST(),K=2,rh=20,top=112,sz=st.size;
+    const font=`${st.font},Carlito,Arial,sans-serif`;
+    const headers=['#','Nº Sorteo','Nº Bono','Apellido','Nombre','Domicilio','Situación','Localidad'];
+    const values=rows.map(r=>[
+      r.pos,r.num||'—',r.bono||'—',
+      r.p?r.p.ape:'',r.p?r.p.nom:'',r.p?r.p.dom:'',r.p?r.p.sit:'',r.p?r.p.loc:''
+    ]);
+    const measure=document.createElement('canvas').getContext('2d');
+    const minWidths=[40,58,58,54,66,202,112,80],widths=minWidths.slice();
+    measure.font=`bold ${sz+1}px ${font}`;
+    headers.forEach((label,i)=>{
+      widths[i]=Math.max(widths[i],Math.ceil(measure.measureText(label).width)+10);
     });
-    c.strokeStyle='#000';c.lineWidth=1;c.strokeRect(.5,top+.5,W-1,headH+Math.max(rows.length,1)*rowH);if(st.seal){c.fillStyle='rgba(0,0,0,.18)';c.font=`6px ${font}`;c.textAlign='right';c.fillText(code(f,d),W-4,H-5);}
+    measure.font=`italic ${sz}px ${font}`;
+    values.forEach(row=>row.forEach((value,i)=>{
+      widths[i]=Math.max(widths[i],Math.ceil(measure.measureText(String(value==null?'':value)).width)+10);
+    }));
+    const X=[0];widths.forEach(w=>X.push(X[X.length-1]+w));
+    const W=Math.max(590,X[X.length-1]);X[X.length-1]=W;
+    const tableH=22+Math.max(rows.length,1)*rh;
+    const H=top+tableH+2+(st.seal?10:0);
+    const canvas=document.createElement('canvas');canvas.width=W*K;canvas.height=H*K;
+    const c=canvas.getContext('2d');c.scale(K,K);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.textBaseline='middle';
+
+    /* Cabecera institucional: mismas fuentes, jerarquía, alineación y reglas. */
+    c.fillStyle='#000';c.font=`22px ${font}`;c.fillText('Sorteo de:',4,20);
+    c.font=`italic 15px ${font}`;c.fillText(f.title,130,20);
+    c.font=`12px ${font}`;c.fillText('Informe:',4,44);c.fillText('Quiniela:',4,64);c.fillText('Fecha:',4,84);
+    c.font=`italic 12px ${font}`;c.fillText('Regalo Contado Sale Si o Si',130,44);
+    c.fillText(d.name,130,64);c.fillText(fdate(d.date),130,84);
+    if(logoImg){const z=Math.min(60/logoImg.width,56/logoImg.height);c.drawImage(logoImg,W-8-logoImg.width*z,8,logoImg.width*z,logoImg.height*z);}
+    c.strokeStyle='#000';c.lineWidth=1;
+    [34,54,74,94].forEach(y=>{c.beginPath();c.moveTo(0,y+.5);c.lineTo(W,y+.5);c.stroke();});
+
+    /* Tabla: mismo color de encabezado, cebra, grilla y sello del informe general. */
+    c.fillStyle=st.head;c.fillRect(0,top,W,22);
+    c.fillStyle=lum(st.head)>.6?'#000':'#fff';c.font=`bold ${sz+1}px ${font}`;
+    headers.forEach((label,i)=>{
+      if(i<3){c.textAlign='center';c.fillText(label,(X[i]+X[i+1])/2,top+11);}
+      else{c.textAlign='left';c.fillText(label,X[i]+4,top+11);}
+    });
+    c.textAlign='left';
+    if(!rows.length){c.fillStyle='#666';c.font=`italic 12px ${font}`;c.fillText('Sin ganadores',8,top+22+rh/2);}
+    rows.forEach((r,i)=>{
+      const y=top+22+i*rh;
+      if(st.zebra&&i%2){c.fillStyle='#f2f2f2';c.fillRect(0,y,W,rh);}
+      c.strokeStyle='#bfbfbf';c.lineWidth=.6;c.beginPath();c.moveTo(0,y+rh-.5);c.lineTo(W,y+rh-.5);c.stroke();
+      X.forEach(x=>{const xx=Math.min(x,W-.5)+.3;c.beginPath();c.moveTo(xx,y);c.lineTo(xx,y+rh);c.stroke();});
+      const mid=y+rh/2+1,row=values[i];c.textAlign='center';c.fillStyle=r.eligible?'#000':'#c00000';c.font=`${sz}px ${font}`;
+      c.fillText(String(row[0]??''),(X[0]+X[1])/2,mid);
+      c.font=`bold ${sz}px ${font}`;c.fillText(String(row[1]??''),(X[1]+X[2])/2,mid);c.fillText(String(row[2]??''),(X[2]+X[3])/2,mid);
+      c.textAlign='left';c.font=`italic ${sz}px ${font}`;
+      for(let j=3;j<row.length;j++)c.fillText(String(row[j]??''),X[j]+4,mid);
+    });
+    c.strokeStyle='#000';c.lineWidth=1;c.strokeRect(.5,top+.5,W-1,tableH);
+    if(st.seal){c.fillStyle='rgba(0,0,0,.14)';c.font=`6px ${font}`;c.textAlign='right';c.fillText(code(f,d),W-4,top+tableH+8);c.textAlign='left';}
     return new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.95));
   }
+
   async function contadosPdf(f,d,rows){
-    const st=ST(),{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),W=doc.internal.pageSize.getWidth();
-    doc.setFontSize(17);doc.text('Regalo Contado Sale Si o Si',14,16);doc.setFontSize(11);doc.text(f.title,14,23);doc.setFontSize(9.5);doc.text('Quiniela: '+d.name,14,29);doc.text('Fecha: '+fdate(d.date),14,34);
-    if(logoImg&&st.logo){try{const z=Math.min(25/logoImg.width,19/logoImg.height);doc.addImage(st.logo,st.logo.startsWith('data:image/png')?'PNG':'JPEG',W-14-logoImg.width*z,8,logoImg.width*z,logoImg.height*z);}catch(e){}}
+    const st=ST(),{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
+    const pageW=doc.internal.pageSize.getWidth()-28;
+    /* La cabecera conserva la misma familia tipográfica y proporciones del PDF general. */
+    doc.setFontSize(18);doc.text('Sorteo de:',14,18);
+    doc.setFont('helvetica','italic');doc.setFontSize(12);doc.text(f.title,48,18);
+    doc.setFont('helvetica','normal');doc.setFontSize(10);
+    doc.text('Informe:',14,25);doc.text('Quiniela:',14,31);doc.text('Fecha:',14,37);
+    doc.setFont('helvetica','italic');doc.text('Regalo Contado Sale Si o Si',48,25);doc.text(d.name,48,31);doc.text(fdate(d.date),48,37);
+    if(logoImg&&st.logo){
+      try{const z=Math.min(28/logoImg.width,22/logoImg.height);doc.addImage(st.logo,st.logo.startsWith('data:image/png')?'PNG':'JPEG',196-logoImg.width*z,8,logoImg.width*z,logoImg.height*z);}catch(e){}
+    }
     const head=['#','Nº Sorteo','Nº Bono','Apellido','Nombre','Domicilio','Situación','Localidad'];
-    const body=rows.map(r=>[r.pos,r.num||'—',r.bono||'—',r.p?r.p.ape:'',r.p?r.p.nom:'',r.p?r.p.dom:'',r.p?r.p.sit:'',r.p?r.p.loc:'']);
-    const width= W-28;const fixed=[9,18,18,31,27,56,25,30];const total=fixed.reduce((a,b)=>a+b,0),factor=width/total,columns={};head.forEach((_,i)=>columns[i]={cellWidth:fixed[i]*factor,halign:i<3?'center':'left'});
-    doc.autoTable({startY:40,theme:'grid',head:[head],body,styles:{fontSize:8,cellPadding:1.5,lineColor:[190,190,190],lineWidth:.15,textColor:0,overflow:'linebreak'},headStyles:{fillColor:hexRgb(st.head),textColor:lum(st.head)>.6?0:255,fontStyle:'bold'},alternateRowStyles:st.zebra?{fillColor:[242,242,242]}:{},columnStyles:columns,didParseCell:h=>{if(h.section==='body'&&!rows[h.row.index].eligible){h.cell.styles.textColor=[176,0,0];if(h.column.index<3)h.cell.styles.fontStyle='bold';}}});
-    if(st.seal){doc.setFontSize(5);doc.setTextColor(222);doc.text(code(f,d),W-14,doc.lastAutoTable.finalY+4,{align:'right'});doc.setTextColor(0);}
+    const body=rows.map(r=>[
+      r.pos,r.num||'—',r.bono||'—',
+      r.p?r.p.ape:'',r.p?r.p.nom:'',r.p?r.p.dom:'',r.p?r.p.sit:'',r.p?r.p.loc:''
+    ]);
+    const rawWidths=head.map((label,i)=>{
+      let max=String(label).length;
+      body.forEach(row=>{max=Math.max(max,String(row[i]??'').length);});
+      return Math.min(82,Math.max(14,max*2.2+8));
+    });
+    const total=rawWidths.reduce((a,b)=>a+b,0),factor=total>pageW?pageW/total:1,columns={};
+    head.forEach((_,i)=>{columns[i]={cellWidth:Math.max(8,rawWidths[i]*factor),halign:i<3?'center':'left'};});
+    doc.autoTable({
+      startY:43,theme:'grid',head:[head],body,
+      styles:{fontSize:9,cellPadding:1.6,lineColor:[190,190,190],lineWidth:.15,textColor:0,fontStyle:'italic',overflow:'linebreak'},
+      headStyles:{fillColor:hexRgb(st.head),textColor:lum(st.head)>.6?0:255,fontStyle:'bold'},
+      alternateRowStyles:st.zebra?{fillColor:[242,242,242]}:{},columnStyles:columns,
+      didParseCell:h=>{
+        if(h.section==='body'&&!rows[h.row.index].eligible){h.cell.styles.textColor=[192,0,0];if(h.column.index<3)h.cell.styles.fontStyle='bold';}
+      }
+    });
+    if(st.seal){doc.setFont('helvetica','normal');doc.setFontSize(5);doc.setTextColor(222);doc.text(code(f,d),196,doc.lastAutoTable.finalY+4,{align:'right'});doc.setTextColor(0);}
     return doc.output('blob');
   }
+
   $('ctExport').onclick=async()=>{
     const f=cur(),d=f&&drawFor(f);if(!f||!d)return notify('No hay quiniela general guardada para esta institución.','warn');
     const count=Math.max(1,Math.min(20,parseInt($('ctExportCount').value,10)||20));$('ctExportCount').value=count;
