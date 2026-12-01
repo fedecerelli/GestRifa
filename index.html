@@ -1119,14 +1119,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   /* Sorteo de Contados: tarjetas en vez de tabla */
   #sp-contados .ctt,#sp-contados .ctt tbody{display:block}
   #sp-contados .ctt thead{display:none}
-  #sp-contados .ctt tr{display:grid;grid-template-columns:26px 1fr auto;grid-template-areas:"n i e" "s s s";gap:6px 10px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line)}
+  #sp-contados .ctt tr{display:grid;grid-template-columns:26px minmax(70px,1fr) minmax(100px,1.2fr);grid-template-areas:"n i b" "e e e" "s s s";gap:7px 10px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line)}
   #sp-contados .ctt td{display:none;border:0;padding:0;white-space:normal}
   #sp-contados .ctt td:nth-child(1){display:block;grid-area:n;opacity:.55;font-weight:700}
-  #sp-contados .ctt td:nth-child(2){display:block;grid-area:i}
+  #sp-contados .ctt td:nth-child(2){display:block;grid-area:i;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+  #sp-contados .ctt td:nth-child(3){display:block;grid-area:b}
   #sp-contados .ctt td.cte{display:block;grid-area:e}
   #sp-contados .ctt td.ctsum{display:block;grid-area:s;font-size:13.5px;line-height:1.4}
   #sp-contados .ctt td.ctsum:empty{display:none}
-  #sp-contados .ctt input.ctn{width:100%!important;min-height:48px;font-size:20px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+  #sp-contados .ctt input.ctbono{width:100%!important;min-height:44px;font-size:17px;font-variant-numeric:tabular-nums}
+  #sp-contados .ctnro{font-variant-numeric:tabular-nums;font-weight:800}
+  #sp-contados .ctbono{font-variant-numeric:tabular-nums}
+  #cAllZip:disabled,#ctExport:disabled{opacity:.5;cursor:wait}
   #sp-contados .ctt tr.ctwin{background:rgba(47,122,79,.12);border-radius:10px}
   #sp-informes .infk{grid-template-columns:repeat(2,1fr)}
 }
@@ -1308,6 +1312,7 @@ body.qg-zen-on{overflow:hidden}
   window.NoraSecurity={wipe,wipeStores};
 })();
 </script>
+<meta name="nora-sorteos-update" content="zip-repetible-contados-v2">
 </head>
 <body>
 <div class="app">
@@ -1824,24 +1829,28 @@ body.qg-zen-on{overflow:hidden}
 <section class="view" id="view-sorteos">
   <div class="chips" id="sTabs">
     <span class="chip" data-sp="month"><span class="b-ic" data-icon="target"></span>Mes</span>
-    <span class="chip" data-sp="contados"><span class="b-ic" data-icon="target"></span>Contados</span>
-    <span class="chip" data-sp="informes"><span class="b-ic" data-icon="target"></span>Informes</span>
+    <span class="chip" data-sp="contados"><span class="b-ic" data-icon="gift"></span>Contados</span>
+    <span class="chip" data-sp="informes"><span class="b-ic" data-icon="filetext"></span>Informes</span>
     <span class="chip" data-sp="files"><span class="b-ic" data-icon="folder"></span>Archivos</span>
     <span class="chip" data-sp="hist"><span class="b-ic" data-icon="clock"></span>Historial</span>
-    <span class="chip" data-sp="tools"><span class="b-ic" data-icon="wrench"></span>Herramientas</span>
-    <span class="chip" data-sp="diag"><span class="b-ic" data-icon="shield"></span>Diagnóstico</span>
     <span class="chip" data-sp="avisos"><span class="b-ic" data-icon="send"></span>Avisos</span>
-    <span class="chip" data-sp="audit"><span class="b-ic" data-icon="clock"></span>Auditoría</span>
   </div>
   <div class="sp" id="sp-contados">
     <style>.ctt{width:100%;border-collapse:collapse;font-size:13px}.ctt th,.ctt td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.ctt th{font-size:11.5px;opacity:.75}.ctt tr.ctwin td{background:rgba(47,122,79,.12)}.ctt input{padding:5px 7px}</style>
     <div class="card"><h2><span class="tag">Regalo</span> Sorteo de Contados</h2>
-      <p class="hint">Cargá los números del sorteo de a uno (hasta 20). Cada uno muestra al instante quién tiene ese número, incluso si es uno de sus números extra. Si no hay ganador, seguí con el siguiente.</p>
-      <div class="row"><div class="field" style="max-width:360px"><label>Archivo</label><select id="ctFile"></select></div>
-      <label class="chk" style="align-self:flex-end"><input type="checkbox" id="ctOnly"><span>Solo cuentan los Contados y Medios Contados</span></label></div>
+      <p class="hint">El Nº Sorteo se completa automáticamente con los mismos 20 números y el mismo orden de la quiniela general del mes. El Nº Bono lo cargás manualmente.</p>
+      <div class="row"><div class="field" style="max-width:360px"><label>Institución</label><select id="ctFile"></select></div>
+      <label class="chk" style="align-self:flex-end"><input type="checkbox" id="ctOnly"><span>Solo cuentan Contados y Medios Contados</span></label></div>
+      <div class="hint" id="ctSourceInfo" style="margin-top:6px">Los números se toman de la quiniela seleccionada en Mes.</div>
       <div style="overflow-x:auto;margin-top:8px"><table class="ctt"><thead><tr><th>#</th><th>Nº Sorteo</th><th>Nº Bono</th><th>Apellido</th><th>Nombre</th><th>Domicilio</th><th>Situación</th><th>Localidad</th><th>Estado</th><th class="ctsum"></th></tr></thead><tbody id="ctBody"></tbody></table></div>
       <div class="hint" id="ctSum" style="margin-top:8px"></div>
-      <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="primary" id="ctCopy">Copiar ganadores</button><button class="secondary" id="ctClear">Limpiar números</button></div>
+      <div class="row" style="align-items:end;margin-top:12px">
+        <div class="field" style="max-width:170px"><label for="ctExportCount">Números a exportar</label><input type="number" id="ctExportCount" min="1" max="20" value="20"></div>
+        <div class="field" style="max-width:220px"><label for="ctExportFormat">Formato</label><select id="ctExportFormat"><option value="both">PDF + JPG</option><option value="pdf">Solo PDF</option><option value="jpg">Solo JPG</option></select></div>
+        <button class="primary" id="ctExport">Exportar informe</button>
+        <button class="secondary" id="ctCopy">Copiar ganadores</button>
+        <button class="secondary" id="ctClear">Limpiar Nº Bono</button>
+      </div>
     </div>
   </div>
   <div class="sp" id="sp-informes">
@@ -1861,11 +1870,11 @@ body.qg-zen-on{overflow:hidden}
       <div class="hint" id="infQres" style="margin-top:4px;font-size:13px"></div>
       <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="infCopy">Copiar para enviar</button><button class="secondary" id="infXls">Exportar Excel</button><button class="secondary" id="infPdfF">Exportar PDF</button></div>
     </div>
-    <div class="card"><h2><span class="tag">Base de datos</span> Exportar</h2>
+    <div class="card hidden"><h2><span class="tag">Base de datos</span> Exportar</h2>
       <div class="hint" id="dbSum"></div>
       <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="dbSql">Descargar SQL</button><button class="secondary" id="dbSchema">Solo esquema</button></div>
     </div>
-    <div class="card"><h2><span class="tag">Informe</span> Resumen mensual para la institución</h2>
+    <div class="card hidden"><h2><span class="tag">Informe</span> Resumen mensual para la institución</h2>
       <div class="row"><div class="field" style="max-width:260px"><label>Mes de cobro</label><select id="infMes"></select></div></div>
       <div id="infRep"></div>
       <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="infPdfR">Armar informe (PDF)</button><button class="secondary" id="infCopyR">Copiar resumen</button></div>
@@ -1896,7 +1905,14 @@ body.qg-zen-on{overflow:hidden}
       </div>
       <div id="noPresentadosList" style="margin-top:10px"></div>
     </div>
-    <div class="row" style="margin:4px 0 14px"><div class="field" style="max-width:200px"><label for="cFmt">Formato a generar</label><select id="cFmt"><option value="both">PDF + JPG (ambos)</option><option value="jpg">Solo JPG</option><option value="pdf">Solo PDF</option></select></div><div class="field" style="max-width:340px"><button class="secondary" id="cAll"><span class="b-ic" data-icon="zap"></span>Generar todos</button></div></div>
+    <div class="card" style="margin:4px 0 14px">
+      <div class="row" style="align-items:end">
+        <div class="field" style="max-width:200px"><label for="cFmt">Formato individual</label><select id="cFmt"><option value="both">PDF + JPG</option><option value="jpg">Solo JPG</option><option value="pdf">Solo PDF</option></select></div>
+        <div class="field" style="max-width:220px"><label for="cZipFmt">Formato del ZIP</label><select id="cZipFmt"><option value="jpg">Un ZIP con todos los JPG</option><option value="pdf">Un ZIP con todos los PDF</option><option value="both">Un ZIP con PDF y JPG</option></select></div>
+        <button class="primary" id="cAllZip"><span class="b-ic" data-icon="download"></span>Generar ZIP de todos</button>
+      </div>
+      <div class="hint" id="cZipStatus" style="margin-top:8px">Podés volver a generar el ZIP todas las veces que necesites. Siempre se crean archivos nuevos con los datos actuales.</div>
+    </div>
     <div id="cPrevWrap" class="card hidden"><h2>Vista previa</h2><div style="overflow-x:auto"><canvas id="cPrev" style="max-width:100%;border:1px solid var(--line)"></canvas></div></div>
     </div>
   </div>
@@ -4883,7 +4899,7 @@ const ctl=(m,f)=>((S.control[m]=S.control[m]||{})[f]=S.control[m][f]||{});
 const month=()=>$('cMonth').value;
 const sortedDraws=()=>[...S.draws].sort((a,b)=>b.date.localeCompare(a.date));
 const uid=()=>'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function tab(t){if(!['month','contados','informes','files','hist','tools','diag','avisos','audit'].includes(t))t='month';S.cfg.tab=t;document.querySelectorAll('#sTabs .chip').forEach(c=>c.classList.toggle('active',c.dataset.sp===t));document.querySelectorAll('.sp').forEach(p=>p.classList.toggle('active',p.id==='sp-'+t));if(t==='month')renderMonth();if(t==='hist')renderHist();if(t==='contados'&&window.renderContados)window.renderContados();if(t==='informes'&&window.renderInformes)window.renderInformes();try{if(window.noraTabRender)window.noraTabRender(t);}catch(e){console.warn('noraTabRender',e);}}
+function tab(t){if(!['month','contados','informes','files','hist','avisos','diag','audit'].includes(t))t='month';S.cfg.tab=t;document.querySelectorAll('#sTabs .chip').forEach(c=>c.classList.toggle('active',c.dataset.sp===t));document.querySelectorAll('.sp').forEach(p=>p.classList.toggle('active',p.id==='sp-'+t));if(t==='month')renderMonth();if(t==='hist')renderHist();if(t==='contados'&&window.renderContados)window.renderContados();if(t==='informes'&&window.renderInformes)window.renderInformes();try{if(window.noraTabRender)window.noraTabRender(t);}catch(e){console.warn('noraTabRender',e);}}
 window.tab=tab;
 $('sTabs').onclick=e=>{const c=e.target.closest('.chip');if(c)tab(c.dataset.sp);};
 const dz=$('sDz'),fi=$('sFile');
@@ -5122,8 +5138,8 @@ let logoImg=null;
 function loadLogo(){const u=ST().logo;return new Promise(r=>{if(!u){logoImg=null;return r();}const i=new Image();i.onload=()=>{logoImg=i;r();};i.onerror=()=>{logoImg=null;r();};i.src=u;});}
 function draw(f,d,cv){const st=ST(),rs=rowsOf(f,d),K=2,rh=20,top=92,tb=22+Math.max(rs.length,1)*rh,sz=st.size;const F0=`${st.font},Carlito,Arial,sans-serif`;const mc=document.createElement('canvas').getContext('2d'),colMin=[40,36,54,66,202,112,80],colW=colMin.slice();mc.font=`bold ${sz+1}px ${F0}`;['#','N°','Apellido','Nombre','Domicilio','Situación','Localidad'].forEach((t,i)=>{colW[i]=Math.max(colW[i],Math.ceil(mc.measureText(t).width)+10);});mc.font=`italic ${sz}px ${F0}`;rs.forEach(r=>{if(!r.p)return;[r.p.ape,r.p.nom,r.p.dom,r.p.sit,r.p.loc].forEach((t,j)=>{colW[j+2]=Math.max(colW[j+2],Math.ceil(mc.measureText(String(t==null?'':t)).width)+10);});});const X=[0];colW.forEach(w=>X.push(X[X.length-1]+w));const W=Math.max(590,X[X.length-1]);X[X.length-1]=W;const H=top+tb+2+(st.seal?10:0);cv.width=W*K;cv.height=H*K;const c=cv.getContext('2d');c.scale(K,K);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.textBaseline='middle';const F=`${st.font},Carlito,Arial,sans-serif`;c.fillStyle='#000';c.font=`22px ${F}`;c.fillText('Sorteo de:',4,20);c.font=`italic 15px ${F}`;c.fillText(f.title,130,20);c.font=`12px ${F}`;c.fillText('Quiniela:',4,44);c.fillText('Fecha:',4,64);c.font=`italic 12px ${F}`;c.fillText(d.name,130,44);c.fillText(fdate(d.date),130,64);if(logoImg){const s=Math.min(60/logoImg.width,56/logoImg.height);c.drawImage(logoImg,W-8-logoImg.width*s,8,logoImg.width*s,logoImg.height*s);}c.strokeStyle='#000';c.lineWidth=1;[34,54,74].forEach(y=>{c.beginPath();c.moveTo(0,y+.5);c.lineTo(W,y+.5);c.stroke();});c.fillStyle=st.head;c.fillRect(0,top,W,22);c.fillStyle=lum(st.head)>.6?'#000':'#fff';c.font=`bold ${sz+1}px ${F}`;['#','N°','Apellido','Nombre','Domicilio','Situación','Localidad'].forEach((t,i)=>{if(i<2){c.textAlign='center';c.fillText(t,(X[i]+X[i+1])/2,top+11);}else{c.textAlign='left';c.fillText(t,X[i]+4,top+11);}});c.textAlign='left';const fit=(t)=>String(t==null?'':t);if(!rs.length){c.fillStyle='#666';c.font=`italic 12px ${F}`;c.fillText('Sin ganadores',8,top+22+rh/2);}rs.forEach((r,i)=>{const y=top+22+i*rh;if(st.zebra&&i%2){c.fillStyle='#f2f2f2';c.fillRect(0,y,W,rh);}c.strokeStyle='#bfbfbf';c.lineWidth=.6;c.beginPath();c.moveTo(0,y+rh-.5);c.lineTo(W,y+rh-.5);c.stroke();X.forEach(x=>{const xx=Math.min(x,W-.5)+.3;c.beginPath();c.moveTo(xx,y);c.lineTo(xx,y+rh);c.stroke();});const mid=y+rh/2+1;c.textAlign='center';c.fillStyle=r.p?'#000':'#c00000';c.font=`${sz}px ${F}`;c.fillText(r.pos,(X[0]+X[1])/2,mid);c.font=`bold ${sz}px ${F}`;c.fillText(r.num,(X[1]+X[2])/2,mid);c.textAlign='left';if(!r.p)c.fillText('Sin Vender',X[2]+4,mid);else{c.font=`italic ${sz}px ${F}`;c.fillStyle='#000';[r.p.ape,r.p.nom,r.p.dom,r.p.sit,r.p.loc].forEach((t,j)=>c.fillText(fit(t),X[j+2]+4,mid));}});c.strokeStyle='#000';c.lineWidth=1;c.strokeRect(.5,top+.5,W-1,tb);if(st.seal){c.fillStyle='rgba(0,0,0,.14)';c.font=`6px ${F}`;c.textAlign='right';c.fillText(code(f,d),W-4,top+tb+8);c.textAlign='left';}}
 const toJpg=(f,d)=>new Promise(r=>{const cv=document.createElement('canvas');draw(f,d,cv);cv.toBlob(r,'image/jpeg',.95);});
-async function doJpg(f,d,m){const b=await toJpg(f,d);await saveJpgBlob(b,fname(f,d,'jpg'));mark(f,d,m,'jpg');}
-async function doPdf(f,d,m){const st=ST(),{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),rs=rowsOf(f,d);doc.setFontSize(18);doc.text('Sorteo de:',14,18);doc.setFont('helvetica','italic');doc.setFontSize(12);doc.text(f.title,48,18);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Quiniela:',14,26);doc.text('Fecha:',14,32);doc.setFont('helvetica','italic');doc.text(d.name,48,26);doc.text(fdate(d.date),48,32);if(logoImg&&st.logo){try{const s=Math.min(28/logoImg.width,22/logoImg.height);doc.addImage(st.logo,st.logo.startsWith('data:image/png')?'PNG':'JPEG',196-logoImg.width*s,8,logoImg.width*s,logoImg.height*s);}catch(e){}}const tableHead=['#','N°','Apellido','Nombre','Domicilio','Situación','Localidad'];const tableBody=rs.map(r=>r.p?[r.pos,r.num,r.p.ape,r.p.nom,r.p.dom,r.p.sit,r.p.loc]:[r.pos,r.num,'Sin Vender','','','','']);const pageW=doc.internal.pageSize.getWidth()-28;const tw=tableHead.map((h,i)=>{let mx=String(h).length;tableBody.forEach(row=>{mx=Math.max(mx,String(row[i]??'').length);});return Math.min(82,Math.max(14,mx*2.2+8));});const twScale=tw.reduce((a,b)=>a+b,0)>pageW?pageW/tw.reduce((a,b)=>a+b,0):1;const sorteoCols={};tableHead.forEach((h,i)=>{sorteoCols[i]={cellWidth:Math.max(14,tw[i]*twScale),halign:(i<2?'center':'left')};});doc.autoTable({startY:38,theme:'grid',head:[tableHead],body:tableBody,styles:{fontSize:9,cellPadding:1.6,lineColor:[190,190,190],lineWidth:.15,textColor:0,fontStyle:'italic',overflow:'linebreak'},headStyles:{fillColor:hexRgb(st.head),textColor:lum(st.head)>.6?0:255,fontStyle:'bold'},alternateRowStyles:st.zebra?{fillColor:[242,242,242]}:{},columnStyles:sorteoCols,didParseCell:h=>{if(h.section==='body'&&!rs[h.row.index].p&&h.column.index<3){h.cell.styles.textColor=[192,0,0];h.cell.styles.fontStyle='bold';}}});if(st.seal){doc.setFont('helvetica','normal');doc.setFontSize(5);doc.setTextColor(222);doc.text(code(f,d),196,doc.lastAutoTable.finalY+4,{align:'right'});doc.setTextColor(0);}await savePdfBlob(doc.output('blob'),fname(f,d,'pdf'));mark(f,d,m,'pdf');}
+async function doJpg(f,d,m,options){const o=options||{},b=await toJpg(f,d);if(o.download!==false)await saveJpgBlob(b,fname(f,d,'jpg'));if(o.mark!==false)mark(f,d,m,'jpg');return b;}
+async function doPdf(f,d,m,options){const o=options||{},st=ST(),{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),rs=rowsOf(f,d);doc.setFontSize(18);doc.text('Sorteo de:',14,18);doc.setFont('helvetica','italic');doc.setFontSize(12);doc.text(f.title,48,18);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('Quiniela:',14,26);doc.text('Fecha:',14,32);doc.setFont('helvetica','italic');doc.text(d.name,48,26);doc.text(fdate(d.date),48,32);if(logoImg&&st.logo){try{const s=Math.min(28/logoImg.width,22/logoImg.height);doc.addImage(st.logo,st.logo.startsWith('data:image/png')?'PNG':'JPEG',196-logoImg.width*s,8,logoImg.width*s,logoImg.height*s);}catch(e){}}const tableHead=['#','N°','Apellido','Nombre','Domicilio','Situación','Localidad'];const tableBody=rs.map(r=>r.p?[r.pos,r.num,r.p.ape,r.p.nom,r.p.dom,r.p.sit,r.p.loc]:[r.pos,r.num,'Sin Vender','','','','']);const pageW=doc.internal.pageSize.getWidth()-28;const tw=tableHead.map((h,i)=>{let mx=String(h).length;tableBody.forEach(row=>{mx=Math.max(mx,String(row[i]??'').length);});return Math.min(82,Math.max(14,mx*2.2+8));});const twScale=tw.reduce((a,b)=>a+b,0)>pageW?pageW/tw.reduce((a,b)=>a+b,0):1;const sorteoCols={};tableHead.forEach((h,i)=>{sorteoCols[i]={cellWidth:Math.max(14,tw[i]*twScale),halign:(i<2?'center':'left')};});doc.autoTable({startY:38,theme:'grid',head:[tableHead],body:tableBody,styles:{fontSize:9,cellPadding:1.6,lineColor:[190,190,190],lineWidth:.15,textColor:0,fontStyle:'italic',overflow:'linebreak'},headStyles:{fillColor:hexRgb(st.head),textColor:lum(st.head)>.6?0:255,fontStyle:'bold'},alternateRowStyles:st.zebra?{fillColor:[242,242,242]}:{},columnStyles:sorteoCols,didParseCell:h=>{if(h.section==='body'&&!rs[h.row.index].p&&h.column.index<3){h.cell.styles.textColor=[192,0,0];h.cell.styles.fontStyle='bold';}}});if(st.seal){doc.setFont('helvetica','normal');doc.setFontSize(5);doc.setTextColor(222);doc.text(code(f,d),196,doc.lastAutoTable.finalY+4,{align:'right'});doc.setTextColor(0);}const blob=doc.output('blob');if(o.download!==false)await savePdfBlob(blob,fname(f,d,'pdf'));if(o.mark!==false)mark(f,d,m,'pdf');return blob;}
 function mark(f,d,m,what){const c=ctl(m,f.name);c.drawKey=d.id;if(!c.inicio)c.inicio=Date.now();c[what]=Date.now();c.snap={q:d.name,date:d.date,code:code(f,d),w:rowsOf(f,d).filter(r=>r.p).map(r=>({pos:r.pos,num:r.num,n:r.p.ape+', '+r.p.nom}))};try{window.noraArchiveSorteoSnapshot&&window.noraArchiveSorteoSnapshot(m,f.name,f.title,c.snap);}catch(e){}save();renderMonth();renderHome();}
 async function wa(f,d,m){const b=await toJpg(f,d),file=new File([b],fname(f,d,'jpg'),{type:'image/jpeg'}),text=desc(f,d);mark(f,d,m,'jpg');try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});ctl(m,f.name).wa=Date.now();save();renderMonth();return;}}catch(e){if(e.name==='AbortError')return;}await saveJpgBlob(b,file.name);try{await navigator.clipboard.writeText(text);}catch(e){}notify('JPG descargado, texto copiado','ok');window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');ctl(m,f.name).wa=Date.now();save();renderMonth();}
 const drawNameKey=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es-AR').replace(/\s+/g,' ').trim();
@@ -5185,49 +5201,210 @@ const fmtOf=()=>['jpg','pdf'].includes(S.cfg.fmt)?S.cfg.fmt:'both';const fmtDone
 const status=f=>{const c=ctl(month(),f.name);return c.fin?3:c.wa?2:fmtDone(c)?1:0;};window.getSorteoStatus=status;
 window.addEventListener('nora:data-updated',()=>{if(document.querySelector('#view-sorteos.active')){try{renderFiles();renderMonth();}catch(e){console.warn('Sorteos: actualización de datos',e);}}});
 const stp=(ok,t,ts)=>`<span class="pill ${ok?'ok':'pend'}">${ok?'Listo':'Pend'}${ts?' '+dtf(ts):''}</span>`;
-function renderMonth(){const m=month();if(!m)return;$('cN').value=S.cfg.n;if($('cMin'))$('cMin').value=minWinOf();$('cUnsold').value=S.cfg.unsold?'1':'0';if($('cFmt'))$('cFmt').value=fmtOf();if(document.activeElement!==$('cWa'))$('cWa').value=S.cfg.wa;$('mEmpty').classList.toggle('hidden',!!S.files.length);$('mFlow').classList.toggle('hidden',!S.files.length);renderCards();renderNoPresentados();const ds=sortedDraws();$('cList').innerHTML=S.files.map((f,i)=>{const c=ctl(m,f.name),d=drawOf(f),st=status(f),rs=d?rowsFor(f,d,20,true):[],sold=rs.filter(r=>r.p).length,shown=d?rowsOf(f,d):[];const pr=[['gen','Generar '+fmtLabel()],['wa','Enviar por WhatsApp'],['fin','Marcar finalizado'],['fin','Reabrir']][st];return `<div class="sw${st===3?' done':''}"><div class="top"><b>${esc(f.title)}</b><span class="pill">${f.cifras} cifras</span></div><div class="meta">${d?`<span class="pill ${sold?'ok':'pend'}">${sold} ganador(es) · ${20-sold} sin vender</span><span class="pill">${esc(d.name)} · ${shown.length} mostrados</span>`:'<span class="pill warn">Sin quiniela para este mes</span>'}</div><div class="meta">${stp(st>=1,'Generado',c.jpg)}${stp(st>=2,'Enviado',c.wa)}${stp(st>=3,'Finalizado',c.fin)}</div><button class="${st===3?'secondary':'primary'} prim" data-a="${pr[0]}" data-i="${i}">${pr[1]}</button><details><summary>Más opciones</summary><div class="field" style="margin-top:10px;max-width:260px"><label>Cantidad de cifras de este archivo</label><select data-cifra-sorteo="${i}" aria-label="Cantidad de cifras para ${esc(f.name)}"><option value="auto"${!f.cifrasManual?' selected':''}>Automática · sugiere ${f.cifrasSugeridas||f.cifras||3}</option><option value="3"${f.cifrasManual&&+f.cifras===3?' selected':''}>3 cifras</option><option value="4"${f.cifrasManual&&+f.cifras===4?' selected':''}>4 cifras</option></select><div class="hint">${f.cifrasManual?'Configuración manual guardada: '+f.cifras+' cifras.':'Sugerencia automática: '+(f.cifrasSugeridas||f.cifras||3)+' cifras.'}</div></div><div class="row" style="margin-top:8px"><div class="field grow"><label>Quiniela</label><select data-dr="${i}"><option value="">— elegir —</option>${ds.map(x=>`<option value="${esc(x.id)}"${d&&x.id===d.id?' selected':''}>${esc(x.name)} · ${x.date}</option>`).join('')}</select></div><div class="field" style="max-width:110px"><label>Ganadores</label><input type="number" min="1" max="20" data-n="${i}" value="${c.n||S.cfg.n}"></div></div><div class="btns"><button class="secondary" data-a="prev" data-i="${i}">Ver</button><button class="secondary" data-a="pdf" data-i="${i}">PDF</button><button class="secondary" data-a="jpg" data-i="${i}">JPG</button><button class="secondary" data-a="wa" data-i="${i}">WhatsApp</button><button class="secondary" data-a="sent" data-i="${i}">Marcar enviado</button>${st===3?'':`<button class="secondary" data-a="fin" data-i="${i}">Finalizar</button>`}</div></details></div>`;}).join('');renderTop();}
+function renderMonth(){const m=month();if(!m)return;$('cN').value=S.cfg.n;if($('cMin'))$('cMin').value=minWinOf();$('cUnsold').value=S.cfg.unsold?'1':'0';if($('cFmt'))$('cFmt').value=fmtOf();if(document.activeElement!==$('cWa'))$('cWa').value=S.cfg.wa;$('mEmpty').classList.toggle('hidden',!!S.files.length);$('mFlow').classList.toggle('hidden',!S.files.length);renderCards();renderNoPresentados();const ds=sortedDraws();$('cList').innerHTML=S.files.map((f,i)=>{const c=ctl(m,f.name),d=drawOf(f),st=status(f),rs=d?rowsFor(f,d,20,true):[],sold=rs.filter(r=>r.p).length,shown=d?rowsOf(f,d):[];const pr=[['gen','Generar '+fmtLabel()],['wa','Enviar por WhatsApp'],['fin','Marcar finalizado'],['fin','Reabrir']][st];return `<div class="sw${st===3?' done':''}"><div class="top"><b>${esc(f.title)}</b><span class="pill">${f.cifras} cifras</span></div><div class="meta">${d?`<span class="pill ${sold?'ok':'pend'}">${sold} ganador(es) · ${20-sold} sin vender</span><span class="pill">${esc(d.name)} · ${shown.length} mostrados</span>`:'<span class="pill warn">Sin quiniela para este mes</span>'}</div><div class="meta">${stp(st>=1,'Generado',c.jpg)}${stp(st>=2,'Enviado',c.wa)}${stp(st>=3,'Finalizado',c.fin)}</div><button class="${st===3?'secondary':'primary'} prim" data-a="${pr[0]}" data-i="${i}">${pr[1]}</button><details><summary>Más opciones</summary><div class="field" style="margin-top:10px;max-width:260px"><label>Cantidad de cifras de este archivo</label><select data-cifra-sorteo="${i}" aria-label="Cantidad de cifras para ${esc(f.name)}"><option value="auto"${!f.cifrasManual?' selected':''}>Automática · sugiere ${f.cifrasSugeridas||f.cifras||3}</option><option value="3"${f.cifrasManual&&+f.cifras===3?' selected':''}>3 cifras</option><option value="4"${f.cifrasManual&&+f.cifras===4?' selected':''}>4 cifras</option></select><div class="hint">${f.cifrasManual?'Configuración manual guardada: '+f.cifras+' cifras.':'Sugerencia automática: '+(f.cifrasSugeridas||f.cifras||3)+' cifras.'}</div></div><div class="row" style="margin-top:8px"><div class="field grow"><label>Quiniela</label><select data-dr="${i}"><option value="">— elegir —</option>${ds.map(x=>`<option value="${esc(x.id)}"${d&&x.id===d.id?' selected':''}>${esc(x.name)} · ${x.date}</option>`).join('')}</select></div><div class="field" style="max-width:110px"><label>Ganadores</label><input type="number" min="1" max="20" data-n="${i}" value="${c.n||S.cfg.n}"></div></div><div class="btns"><button class="secondary" data-a="prev" data-i="${i}">Ver</button><button class="secondary" data-a="pdf" data-i="${i}">PDF</button><button class="secondary" data-a="jpg" data-i="${i}">JPG</button><button class="secondary" data-a="wa" data-i="${i}">WhatsApp</button><button class="secondary" data-a="sent" data-i="${i}">Marcar enviado</button>${st===3?'':`<button class="secondary" data-a="fin" data-i="${i}">Finalizar</button>`}</div></details></div>`;}).join('');renderTop();if($('sp-contados')?.classList.contains('active')&&window.renderContados)window.renderContados();}
 $('cList').addEventListener('change',e=>{const t=e.target,m=month();if(t.dataset.cifraSorteo!==undefined){const f=S.files[+t.dataset.cifraSorteo];if(!f)return;if(t.value==='auto'){let mx=0;f.people.forEach(p=>p.nums.forEach(n=>{mx=Math.max(mx,String(n).length);}));f.cifrasSugeridas=mx>=4?4:3;f.cifras=f.cifrasSugeridas;f.cifrasManual=false;}else{const chosen=+t.value;if(![3,4].includes(chosen))return;f.cifras=chosen;f.cifrasManual=true;}save();renderFiles();renderMonth();try{window.noraAudit&&window.noraAudit('cifras',f.name+': '+(f.cifrasManual?f.cifras+' cifras (manual)':'sugerencia automática ('+(f.cifrasSugeridas||f.cifras)+')'));}catch(e){}return;}if(t.dataset.dr!==undefined){const selectedControl=ctl(m,S.files[t.dataset.dr].name);selectedControl.drawKey=t.value;selectedControl.drawKeyManual=!!t.value;save();renderMonth();}if(t.dataset.n!==undefined){const v=Math.max(1,Math.min(20,+t.value||20));ctl(m,S.files[t.dataset.n].name).n=v;save();renderMonth();}});
 $('cList').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act(b.dataset.a,+b.dataset.i);});
 async function act(a,i){const m=month(),f=S.files[i],c=ctl(m,f.name);if(a==='sent'){c.wa=c.wa?undefined:Date.now();c.inicio=c.inicio||Date.now();save();return renderMonth();}if(a==='fin'){if(c.fin)delete c.fin;else{c.fin=Date.now();c.inicio=c.inicio||c.fin;notify('Finalizado: '+f.title,'ok');}save();return renderMonth();}const d=drawOf(f);if(!d)return notify('Elegí una quiniela','err');c.drawKey=d.id;if(a==='prev'){draw(f,d,$('cPrev'));$('cPrevWrap').classList.remove('hidden');$('cPrevWrap').scrollIntoView({behavior:'smooth',block:'center'});}if(a==='gen'){const k=fmtOf();if(k!=='jpg')await doPdf(f,d,m);if(k!=='pdf')await doJpg(f,d,m);notify((k==='both'?'PDF y JPG generados':k.toUpperCase()+' generado'),'ok');}if(a==='pdf'){await doPdf(f,d,m);}if(a==='jpg'){await doJpg(f,d,m);}if(a==='wa')await wa(f,d,m);renderHome();}
-$('cAll').onclick=async()=>{const m=month();let n=0;for(let i=0;i<S.files.length;i++){const f=S.files[i],c=ctl(m,f.name),d=drawOf(f);const k=fmtOf();if(fmtDone(c))continue;if(!d)continue;if(k!=='jpg'&&!c.pdf)await doPdf(f,d,m);if(k!=='pdf'&&!c.jpg)await doJpg(f,d,m);n++;await new Promise(r=>setTimeout(r,500));}notify(n?`Generados ${n} sorteo(s)`:'No hay pendientes',n?'ok':'warn');renderHome();};
+const ZIP_CRC_TABLE=(()=>{const table=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xEDB88320:0);table[i]=c>>>0;}return table;})();
+function crc32Bytes(bytes){let crc=0xFFFFFFFF;for(let i=0;i<bytes.length;i++)crc=(crc>>>8)^ZIP_CRC_TABLE[(crc^bytes[i])&255];return (crc^0xFFFFFFFF)>>>0;}
+function zipU16(view,offset,value){view.setUint16(offset,value,true);}
+function zipU32(view,offset,value){view.setUint32(offset,value>>>0,true);}
+async function buildZipBlob(entries){
+  if(!entries.length)throw new Error('No hay archivos para incluir en el ZIP.');
+  const encoder=new TextEncoder(),parts=[],central=[];let offset=0,centralSize=0;
+  for(const entry of entries){
+    const name=encoder.encode(entry.name),data=new Uint8Array(await entry.blob.arrayBuffer());
+    if(data.length>0xFFFFFFFF||offset>0xFFFFFFFF)throw new Error('El ZIP supera el límite de tamaño compatible.');
+    const crc=crc32Bytes(data),local=new Uint8Array(30+name.length),lv=new DataView(local.buffer);
+    zipU32(lv,0,0x04034B50);zipU16(lv,4,20);zipU16(lv,6,0x0800);zipU16(lv,8,0);zipU16(lv,10,0);zipU16(lv,12,0x0021);zipU32(lv,14,crc);zipU32(lv,18,data.length);zipU32(lv,22,data.length);zipU16(lv,26,name.length);zipU16(lv,28,0);local.set(name,30);
+    parts.push(local,data);
+    const c=new Uint8Array(46+name.length),cv=new DataView(c.buffer);
+    zipU32(cv,0,0x02014B50);zipU16(cv,4,20);zipU16(cv,6,20);zipU16(cv,8,0x0800);zipU16(cv,10,0);zipU16(cv,12,0);zipU16(cv,14,0x0021);zipU32(cv,16,crc);zipU32(cv,20,data.length);zipU32(cv,24,data.length);zipU16(cv,28,name.length);zipU16(cv,30,0);zipU16(cv,32,0);zipU16(cv,34,0);zipU16(cv,36,0);zipU32(cv,38,0);zipU32(cv,42,offset);c.set(name,46);central.push(c);centralSize+=c.length;offset+=local.length+data.length;
+  }
+  const centralOffset=offset;parts.push(...central);
+  const end=new Uint8Array(22),ev=new DataView(end.buffer);zipU32(ev,0,0x06054B50);zipU16(ev,4,0);zipU16(ev,6,0);zipU16(ev,8,entries.length);zipU16(ev,10,entries.length);zipU32(ev,12,centralSize);zipU32(ev,16,centralOffset);zipU16(ev,20,0);parts.push(end);
+  return new Blob(parts,{type:'application/zip'});
+}
+function zipSafeName(value){return safe(String(value||'Sorteo').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim())||'Sorteo';}
+$('cAllZip').onclick=async()=>{
+  const btn=$('cAllZip'),statusEl=$('cZipStatus'),m=month(),format=$('cZipFmt').value||'jpg';
+  if(!S.files.length)return notify('No hay instituciones cargadas en Sorteos.','warn');
+  btn.disabled=true;const oldText=btn.innerHTML;btn.textContent='Preparando archivos…';
+  if(statusEl)statusEl.textContent='Generando los informes con los datos actuales. No se omiten los que ya fueron generados anteriormente.';
+  try{
+    const entries=[],done=[],missing=[];const used=new Set();
+    const unique=(name)=>{let candidate=name,n=2;while(used.has(candidate.toLowerCase())){const dot=name.lastIndexOf('.');candidate=(dot>0?name.slice(0,dot):name)+' ('+n+')'+(dot>0?name.slice(dot):'');n++;}used.add(candidate.toLowerCase());return candidate;};
+    for(let i=0;i<S.files.length;i++){
+      const f=S.files[i],d=drawOf(f);if(!d){missing.push(f.title||f.name);continue;}
+      const base=zipSafeName(`Sorteo ${f.title} - ${d.name} - ${d.date}`),c=ctl(m,f.name);c.drawKey=d.id;
+      if(format==='pdf'||format==='both'){
+        const blob=await doPdf(f,d,m,{download:false,mark:false});
+        entries.push({name:unique((format==='both'?'PDF/':'')+base+'.pdf'),blob});c.pdf=Date.now();done.push({f,d,what:'pdf'});
+      }
+      if(format==='jpg'||format==='both'){
+        const blob=await doJpg(f,d,m,{download:false,mark:false});
+        entries.push({name:unique((format==='both'?'JPG/':'')+base+'.jpg'),blob});c.jpg=Date.now();done.push({f,d,what:'jpg'});
+      }
+      c.drawKey=d.id;if(!c.inicio)c.inicio=Date.now();
+      if(statusEl)statusEl.textContent=`Preparados ${entries.length} archivo(s) de ${S.files.length} institución(es)…`;
+      await new Promise(r=>setTimeout(r,0));
+    }
+    if(!entries.length)throw new Error('No hay quinielas guardadas para el mes seleccionado.');
+    const zip=await buildZipBlob(entries);
+    const label=format==='both'?'PDF y JPG':format.toUpperCase();
+    directDownloadBlob(zip,`Sorteos ${m} - ${label}.zip`);
+    for(const item of done){const c=ctl(m,item.f.name);c.snap={q:item.d.name,date:item.d.date,code:code(item.f,item.d),w:rowsOf(item.f,item.d).filter(r=>r.p).map(r=>({pos:r.pos,num:r.num,n:r.p.ape+', '+r.p.nom}))};try{window.noraArchiveSorteoSnapshot&&window.noraArchiveSorteoSnapshot(m,item.f.name,item.f.title,c.snap);}catch(e){}}
+    await save();renderMonth();renderHome();
+    if(statusEl)statusEl.textContent=`ZIP generado: ${entries.length} archivo(s) · ${S.files.length-missing.length} institución(es) incluidas${missing.length?' · '+missing.length+' sin quiniela':''}. Podés volver a generarlo cuando quieras.`;
+    notify(`ZIP generado con ${entries.length} archivo(s). Podés volver a generarlo sin límite.`, 'ok');
+  }catch(err){console.error('ZIP de Sorteos:',err);if(statusEl)statusEl.textContent='No se pudo generar el ZIP: '+(err.message||err);notify('No se pudo generar el ZIP: '+(err.message||err),'err');}
+  finally{btn.disabled=false;btn.innerHTML=oldText;}
+};
 $('cMonth').onchange=()=>{renderMonth();renderHome();};
 $('mGo').onclick=()=>tab('files');
 $('cN').onchange=e=>{S.cfg.n=Math.max(1,Math.min(20,+e.target.value||20));save();renderMonth();};
 
-/* ===== Sorteo de Contados: número de sorteo -> titular (N° y números extra), con mínimo de ganadores ===== */
+/* ===== Contados: toma Nº Sorteo de la quiniela general y guarda Nº Bono manual ===== */
 (function(){
   const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const isContado=x=>/contado/.test(norm(x));
   const cur=()=>S.files[+($('ctFile')&&$('ctFile').value)||0]||null;
-  const store=f=>{S.contados=S.contados||{};const a=S.contados[f.name]=S.contados[f.name]||{nums:[]};if(!Array.isArray(a.nums))a.nums=[];while(a.nums.length<20)a.nums.push('');return a;};
+  const store=f=>{
+    S.contados=S.contados||{};
+    const a=S.contados[f.name]=S.contados[f.name]||{bonos:[]};
+    if(!Array.isArray(a.bonos))a.bonos=[];
+    while(a.bonos.length<20)a.bonos.push('');
+    a.bonos=a.bonos.slice(0,20);
+    return a;
+  };
   const only=()=>S.cfg.ctOnly!==false;
-  function paintRow(tr,f,h,raw){const set=(c,v)=>{tr.querySelector(c).textContent=v;};const d=String(raw||'').replace(/\D/g,'');
-    ['.ctk','.cta','.ctm','.ctd','.cts','.ctl','.cte','.ctsum'].forEach(c=>set(c,''));tr.classList.remove('ctwin');if(!d)return 0;
-    const k=keyOf(d,f.cifras);set('.ctk',k);const p=(h[k]||[])[0]||null;set('.ctsum','Nº '+k+(p?' · '+[p.ape+' '+p.nom,p.dom,p.sit,p.loc].filter(x=>String(x||'').trim()).join(' · '):''));
-    if(!p){tr.querySelector('.cte').innerHTML='<span class="pill pend">Sin ganador</span>';return 0;}
-    set('.cta',p.ape);set('.ctm',p.nom);set('.ctd',p.dom);set('.cts',p.sit);set('.ctl',p.loc);
-    if(isNoPresentadosPerson(p)){tr.querySelector('.cte').innerHTML='<span class="pill pend">Sin vender</span>';return 0;}
-    if(only()&&!isContado(p.sit)){tr.querySelector('.cte').innerHTML='<span class="pill pend">No es contado</span>';return 0;}
-    tr.classList.add('ctwin');tr.querySelector('.cte').innerHTML='<span class="pill ok">Ganador</span>';return 1;}
-  function paintAll(){const f=cur();if(!f)return;const a=store(f),h=holders(f);let win=0,filled=0;
-    document.querySelectorAll('#ctBody tr').forEach((tr,i)=>{if(String(a.nums[i]||'').replace(/\D/g,''))filled++;win+=paintRow(tr,f,h,a.nums[i]);});
-    const m=minWinOf();let t=`Ganadores: ${win} · Mínimo: ${m} (se cambia en Mes › Paso 2)`;
-    if(!filled)t='Cargá el primer número del sorteo.';else if(win<m)t+=` · Faltan ${m-win}: seguí cargando números (${20-filled} disponibles).`;else t+=' · Mínimo alcanzado ✔';
-    $('ctSum').textContent=t;}
-  function renderContados(){const sel=$('ctFile'),keep=sel.value;sel.innerHTML=S.files.map((f,i)=>`<option value="${i}">${esc(f.title||f.name)}</option>`).join('');if(keep&&S.files[+keep])sel.value=keep;
-    $('ctOnly').checked=only();const f=cur(),body=$('ctBody');
-    if(!f){body.innerHTML='<tr><td colspan="10" class="hint">Todavía no hay archivos de sorteo.</td></tr>';$('ctSum').textContent='';return;}
-    const a=store(f);body.innerHTML=a.nums.slice(0,20).map((n,i)=>`<tr><td>${i+1}</td><td><input class="ctn" inputmode="numeric" maxlength="8" data-i="${i}" value="${esc(n)}" style="width:92px"></td><td class="ctk"></td><td class="cta"></td><td class="ctm"></td><td class="ctd"></td><td class="cts"></td><td class="ctl"></td><td class="cte"></td><td class="ctsum"></td></tr>`).join('');paintAll();}
+  const drawFor=f=>f?drawOf(f):null;
+  const num3=raw=>String(raw==null?'':raw).replace(/\D/g,'')?keyOf(raw,3):'';
+  function holders3(f){
+    const map={};
+    (f.people||[]).forEach(p=>(p.nums||[]).forEach(n=>{
+      const k=num3(n);if(k)(map[k]=map[k]||[]).push(p);
+    }));
+    return map;
+  }
+  function rowData(f,d,i,h,a){
+    const num=num3(d&&d.nums&&d.nums[i]),bono=String(a.bonos[i]||'').replace(/\D/g,'');
+    const p=num?(h[num]||[])[0]||null:null;
+    const noPresentado=p&&isNoPresentadosPerson(p);
+    const counted=p&&isContado(p.sit);
+    const eligible=!!(p&&!noPresentado&&(!only()||counted));
+    return {pos:i+1,num,bono,p,eligible,noPresentado,counted};
+  }
+  function paintRow(tr,r){
+    const set=(selector,value)=>{const el=tr.querySelector(selector);if(el)el.textContent=value==null?'':String(value);};
+    set('.ctnro',r.num||'—');
+    const bono=tr.querySelector('.ctbono');if(bono&&bono.value!==r.bono)bono.value=r.bono;
+    ['.cta','.ctm','.ctd','.cts','.ctl'].forEach(c=>set(c,''));
+    tr.classList.toggle('ctwin',r.eligible);
+    if(r.p){set('.cta',r.p.ape);set('.ctm',r.p.nom);set('.ctd',r.p.dom);set('.cts',r.p.sit);set('.ctl',r.p.loc);}
+    let state='Sin número';
+    if(r.num){if(!r.p||r.noPresentado)state='Sin ganador';else if(only()&&!r.counted)state='No es contado';else state='Ganador';}
+    const badge=tr.querySelector('.cte');if(badge)badge.innerHTML=r.eligible?'<span class="pill ok">Ganador</span>':`<span class="pill pend">${state}</span>`;
+    set('.ctsum',r.num?`Nº Sorteo ${r.num} · Nº Bono ${r.bono||'—'}${r.p?' · '+[r.p.ape+' '+r.p.nom,r.p.dom,r.p.sit,r.p.loc].filter(x=>String(x||'').trim()).join(' · '):''}`:'Esperando número del sorteo general');
+    return r.eligible?1:0;
+  }
+  function paintAll(){
+    const f=cur();if(!f)return;
+    const d=drawFor(f),a=store(f),h=holders3(f);let win=0,filled=0;
+    if(d){
+      document.querySelectorAll('#ctBody tr[data-i]').forEach((tr,i)=>{
+        const r=rowData(f,d,i,h,a);if(r.num)filled++;win+=paintRow(tr,r);
+      });
+      $('ctSourceInfo').textContent=`Quiniela general: ${d.name} · ${fdate(d.date)}. Nº Sorteo toma los primeros 20 puestos en el mismo orden.`;
+    }else{
+      document.querySelectorAll('#ctBody tr[data-i]').forEach(tr=>{
+        const bono=tr.querySelector('.ctbono');if(bono)bono.value=a.bonos[+tr.dataset.i]||'';
+        tr.querySelector('.ctnro').textContent='—';tr.querySelector('.cte').innerHTML='<span class="pill pend">Sin quiniela</span>';
+        ['.cta','.ctm','.ctd','.cts','.ctl','.ctsum'].forEach(c=>{const el=tr.querySelector(c);if(el)el.textContent='';});
+      });
+      $('ctSourceInfo').textContent='Primero guardá una quiniela en Mes. Los 20 números aparecerán acá automáticamente.';
+    }
+    const min=minWinOf();
+    $('ctSum').textContent=!d?'Sin quiniela general para esta institución y mes.':`Ganadores: ${win} · Números cargados: ${filled}/20 · Mínimo de ganadores configurado: ${min}.`;
+    $('ctExport').disabled=!d;
+  }
+  function renderContados(){
+    const sel=$('ctFile'),keep=sel.value;
+    sel.innerHTML=S.files.map((f,i)=>`<option value="${i}">${esc(f.title||f.name)}</option>`).join('');
+    if(keep&&S.files[+keep])sel.value=keep;
+    $('ctOnly').checked=only();
+    const f=cur(),body=$('ctBody');
+    if(!f){body.innerHTML='<tr><td colspan="10" class="hint">Todavía no hay archivos de sorteo.</td></tr>';$('ctSum').textContent='';$('ctSourceInfo').textContent='Cargá primero los archivos de las instituciones.';$('ctExport').disabled=true;return;}
+    const a=store(f);
+    body.innerHTML=Array.from({length:20},(_,i)=>`<tr data-i="${i}"><td>${i+1}</td><td class="ctnro">—</td><td><input class="ctbono" inputmode="numeric" maxlength="12" data-i="${i}" value="${esc(a.bonos[i]||'')}" style="width:100px" aria-label="Número de bono del puesto ${i+1}"></td><td class="cta"></td><td class="ctm"></td><td class="ctd"></td><td class="cts"></td><td class="ctl"></td><td class="cte"></td><td class="ctsum"></td></tr>`).join('');
+    paintAll();
+  }
   window.renderContados=renderContados;
-  document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('ctn'))return;const f=cur();if(!f)return;store(f).nums[+t.dataset.i]=t.value.replace(/\D/g,'');save();paintAll();});
-  document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.classList&&t.classList.contains('ctn')){e.preventDefault();const n=document.querySelector(`.ctn[data-i="${+t.dataset.i+1}"]`);if(n){n.focus();n.select();}}});
+  document.addEventListener('input',e=>{
+    const t=e.target;if(!t.classList||!t.classList.contains('ctbono'))return;
+    const f=cur();if(!f)return;const value=t.value.replace(/\D/g,'');if(t.value!==value)t.value=value;
+    store(f).bonos[+t.dataset.i]=value;save();paintAll();
+  });
+  document.addEventListener('keydown',e=>{
+    const t=e.target;if(e.key==='Enter'&&t.classList&&t.classList.contains('ctbono')){
+      e.preventDefault();const next=document.querySelector(`.ctbono[data-i="${+t.dataset.i+1}"]`);if(next){next.focus();next.select();}
+    }
+  });
   $('ctFile').onchange=renderContados;
   $('ctOnly').onchange=e=>{S.cfg.ctOnly=e.target.checked;save();paintAll();};
-  $('ctClear').onclick=()=>{const f=cur();if(!f||!confirm('¿Borrar los números cargados de este archivo?'))return;store(f).nums=Array(20).fill('');save();renderContados();};
-  $('ctCopy').onclick=async()=>{const f=cur();if(!f)return;const a=store(f),h=holders(f),lines=[`SORTEO DE CONTADOS · ${f.title}`,''];let n=0;
-    a.nums.forEach((raw,i)=>{const d=String(raw||'').replace(/\D/g,'');if(!d)return;const k=keyOf(d,f.cifras),p=(h[k]||[])[0];if(!p||isNoPresentadosPerson(p)||(only()&&!isContado(p.sit)))return;n++;lines.push(`${n}) Nº ${k} (sorteo ${d}, puesto ${i+1}) · ${p.ape} ${p.nom} · ${p.dom} · ${p.loc}`);});
-    if(!n)return notify('Todavía no hay ganadores para copiar','warn');
-    try{await navigator.clipboard.writeText(lines.join('\n'));notify('Ganadores copiados','ok');}catch(_){const ta=document.createElement('textarea');ta.value=lines.join('\n');document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();notify('Ganadores copiados','ok');}};
+  $('ctClear').onclick=()=>{const f=cur();if(!f||!confirm('¿Borrar los Nº Bono cargados para esta institución?'))return;store(f).bonos=Array(20).fill('');save();renderContados();};
+  $('ctCopy').onclick=async()=>{
+    const f=cur(),d=f&&drawFor(f);if(!f||!d)return notify('No hay quiniela general seleccionada.','warn');
+    const a=store(f),h=holders3(f),lines=[`REGALO CONTADO SALE SI O SI · ${f.title}`,`Quiniela: ${d.name} · ${fdate(d.date)}`,''];let n=0;
+    d.nums.slice(0,20).forEach((raw,i)=>{const r=rowData(f,d,i,h,a);if(!r.eligible)return;n++;lines.push(`${n}) Nº Sorteo ${r.num} · Nº Bono ${r.bono||'—'} · ${r.p.ape} ${r.p.nom} · ${r.p.dom} · ${r.p.loc}`);});
+    if(!n)return notify('Todavía no hay ganadores para copiar.','warn');
+    try{await navigator.clipboard.writeText(lines.join('\n'));notify('Ganadores copiados','ok');}catch(_){const ta=document.createElement('textarea');ta.value=lines.join('\n');document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();notify('Ganadores copiados','ok');}
+  };
+  function makeContadosRows(f,d,count){const a=store(f),h=holders3(f);return d.nums.slice(0,count).map((raw,i)=>rowData(f,d,i,h,a));}
+  const ctFileBase=(f,d,ext)=>zipSafeName(`Regalo Contado Sale Si o Si - ${f.title} - ${d.name} - ${d.date}`)+'.'+ext;
+  function contadosJpg(f,d,rows){
+    const st=ST(),scale=2,headers=['#','Nº Sorteo','Nº Bono','Apellido','Nombre','Domicilio','Situación','Localidad','Estado'];
+    const values=rows.map(r=>[r.pos,r.num||'—',r.bono||'—',r.p?r.p.ape:'',r.p?r.p.nom:'',r.p?r.p.dom:'',r.p?r.p.sit:'',r.p?r.p.loc:'',r.eligible?'Ganador':(r.p?(r.noPresentado?'Sin ganador':'No es contado'):'Sin ganador')]);
+    const ctxMeasure=document.createElement('canvas').getContext('2d'),font=`${st.font},Carlito,Arial,sans-serif`,widths=[34,74,74,115,105,185,90,100,90];
+    ctxMeasure.font=`italic ${st.size}px ${font}`;
+    values.forEach(row=>row.forEach((value,i)=>{widths[i]=Math.max(widths[i],Math.min(250,Math.ceil(ctxMeasure.measureText(String(value??'')).width)+14));}));
+    const x=[0];widths.forEach(w=>x.push(x[x.length-1]+w));const W=x[x.length-1],top=112,headH=24,rowH=22,H=top+headH+Math.max(rows.length,1)*rowH+14;
+    const canvas=document.createElement('canvas');canvas.width=W*scale;canvas.height=H*scale;const c=canvas.getContext('2d');c.scale(scale,scale);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.textBaseline='middle';
+    c.fillStyle='#000';c.font=`bold 22px ${font}`;c.fillText('Regalo Contado Sale Si o Si',4,20);
+    c.font=`italic 15px ${font}`;c.fillText(f.title,4,46);c.font=`12px ${font}`;c.fillText('Quiniela: '+d.name,4,68);c.fillText('Fecha: '+fdate(d.date),4,87);
+    if(logoImg){const z=Math.min(62/logoImg.width,58/logoImg.height);c.drawImage(logoImg,W-8-logoImg.width*z,8,logoImg.width*z,logoImg.height*z);}
+    c.strokeStyle='#000';c.lineWidth=1;[34,57,76,99].forEach(y=>{c.beginPath();c.moveTo(0,y+.5);c.lineTo(W,y+.5);c.stroke();});
+    c.fillStyle=st.head;c.fillRect(0,top,W,headH);c.fillStyle=lum(st.head)>.6?'#000':'#fff';c.font=`bold ${st.size+1}px ${font}`;
+    headers.forEach((v,i)=>{c.textAlign=i<3?'center':'left';c.fillText(v,i<3?(x[i]+x[i+1])/2:x[i]+5,top+headH/2);});
+    rows.forEach((r,i)=>{const y=top+headH+i*rowH;if(st.zebra&&i%2){c.fillStyle='#f2f2f2';c.fillRect(0,y,W,rowH);}c.strokeStyle='#bfbfbf';c.lineWidth=.6;c.beginPath();c.moveTo(0,y+rowH-.5);c.lineTo(W,y+rowH-.5);c.stroke();x.forEach(xx=>{c.beginPath();c.moveTo(xx+.3,y);c.lineTo(xx+.3,y+rowH);c.stroke();});
+      const row=values[i],mid=y+rowH/2+1;c.font=`${st.size}px ${font}`;c.fillStyle=r.eligible?'#000':'#b00000';row.forEach((v,j)=>{if(j<3){c.textAlign='center';c.fillText(String(v??''),(x[j]+x[j+1])/2,mid);}else{c.textAlign='left';c.fillText(String(v??''),x[j]+5,mid);}});
+    });
+    c.strokeStyle='#000';c.lineWidth=1;c.strokeRect(.5,top+.5,W-1,headH+Math.max(rows.length,1)*rowH);if(st.seal){c.fillStyle='rgba(0,0,0,.18)';c.font=`6px ${font}`;c.textAlign='right';c.fillText(code(f,d),W-4,H-5);}
+    return new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.95));
+  }
+  async function contadosPdf(f,d,rows){
+    const st=ST(),{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),W=doc.internal.pageSize.getWidth();
+    doc.setFontSize(17);doc.text('Regalo Contado Sale Si o Si',14,16);doc.setFontSize(11);doc.text(f.title,14,23);doc.setFontSize(9.5);doc.text('Quiniela: '+d.name,14,29);doc.text('Fecha: '+fdate(d.date),14,34);
+    if(logoImg&&st.logo){try{const z=Math.min(25/logoImg.width,19/logoImg.height);doc.addImage(st.logo,st.logo.startsWith('data:image/png')?'PNG':'JPEG',W-14-logoImg.width*z,8,logoImg.width*z,logoImg.height*z);}catch(e){}}
+    const head=['#','Nº Sorteo','Nº Bono','Apellido','Nombre','Domicilio','Situación','Localidad','Estado'];
+    const body=rows.map(r=>[r.pos,r.num||'—',r.bono||'—',r.p?r.p.ape:'',r.p?r.p.nom:'',r.p?r.p.dom:'',r.p?r.p.sit:'',r.p?r.p.loc:'',r.eligible?'Ganador':(r.p?(r.noPresentado?'Sin ganador':'No es contado'):'Sin ganador')]);
+    const width= W-28;const fixed=[9,18,18,31,27,56,25,30,22];const total=fixed.reduce((a,b)=>a+b,0),factor=width/total,columns={};head.forEach((_,i)=>columns[i]={cellWidth:fixed[i]*factor,halign:i<3?'center':'left'});
+    doc.autoTable({startY:40,theme:'grid',head:[head],body,styles:{fontSize:8,cellPadding:1.5,lineColor:[190,190,190],lineWidth:.15,textColor:0,overflow:'linebreak'},headStyles:{fillColor:hexRgb(st.head),textColor:lum(st.head)>.6?0:255,fontStyle:'bold'},alternateRowStyles:st.zebra?{fillColor:[242,242,242]}:{},columnStyles:columns,didParseCell:h=>{if(h.section==='body'&&!rows[h.row.index].eligible){h.cell.styles.textColor=[176,0,0];if(h.column.index<3||h.column.index===8)h.cell.styles.fontStyle='bold';}}});
+    if(st.seal){doc.setFontSize(5);doc.setTextColor(222);doc.text(code(f,d),W-14,doc.lastAutoTable.finalY+4,{align:'right'});doc.setTextColor(0);}
+    return doc.output('blob');
+  }
+  $('ctExport').onclick=async()=>{
+    const f=cur(),d=f&&drawFor(f);if(!f||!d)return notify('No hay quiniela general guardada para esta institución.','warn');
+    const count=Math.max(1,Math.min(20,parseInt($('ctExportCount').value,10)||20));$('ctExportCount').value=count;
+    const format=$('ctExportFormat').value||'both',rows=makeContadosRows(f,d,count),button=$('ctExport'),old=button.textContent;button.disabled=true;button.textContent='Preparando…';
+    try{
+      if(format!=='jpg'){const pdf=await contadosPdf(f,d,rows);await savePdfBlob(pdf,ctFileBase(f,d,'pdf'));}
+      if(format!=='pdf'){const jpg=await contadosJpg(f,d,rows);if(!jpg)throw new Error('El navegador no pudo crear la imagen JPG.');await saveJpgBlob(jpg,ctFileBase(f,d,'jpg'));}
+      notify(`Informe de Contados exportado · ${count} número(s).`,'ok');
+    }catch(e){console.error(e);notify('No se pudo exportar Contados: '+(e.message||e),'err');}
+    finally{button.disabled=false;button.textContent=old;}
+  };
+  $('ctExportCount').onchange=e=>{const v=Math.max(1,Math.min(20,parseInt(e.target.value,10)||20));e.target.value=v;};
 })();
 
 $('cMin').onchange=e=>{const v=parseInt(e.target.value,10);S.cfg.minWin=isNaN(v)?3:Math.max(0,Math.min(20,v));save();renderMonth();};
