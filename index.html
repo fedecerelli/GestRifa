@@ -1312,13 +1312,19 @@ body.qg-zen-on{overflow:hidden}
   window.NoraSecurity={wipe,wipeStores};
 })();
 </script>
-<meta name="nora-sorteos-update" content="zip-repetible-contados-v2">
+<meta name="nora-sorteos-update" content="contados-bono-lookup-listados-logo-v3">
+
+<style id="nora-listados-informes-layout">
+#view-listados .listados-pane{display:none}
+#view-listados .listados-pane.active{display:block;animation:fadeIn .18s ease-out}
+#view-listados .listados-report-content{display:block}
+</style>
 </head>
 <body>
 <div class="app">
 <nav class="sidebar" aria-label="Navegación principal">
   <div class="brand">
-    <img src="logo-nora.png" alt="Nora" style="height:32px;width:auto">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFa0lEQVR42u3d+0/WVRzAcR6eh/stQAJEQFRCDEEUjOuaUeZlkjEhRNDpZlrpmJb6LxihTXPp5qYiSBSM0sYcbdLGRRBISBlgJFAEQYjc7/A8/QOHH853Nd35vl+/f9izc947wJ6z79cQmJxrBYhYswQgDhAHiAPEAeIAcYA4QBwgDhAHQBwgDhAHiAPEAeIAcYA4QBwgDoA4QBwgDhAHiAPEAeIAcYA4QBwAcYA4QBwgDhAHiAPEAeIAcYA4QBwAcYA4QBwgDrwQppf2k4UELiu/eOA/+VFdfcPvHLuxsGj+Pz6nr6dL7bUPNY8Pj09HZn7NyfHCBC13T3s7jJOAOMSy02PtbU3sN3EIeHs4H9y1kf0mDrGjKdGuTnZsOXEIuDnbH02JZsuJQ+zgro1e7k7sOnEIONjZZH8Qy64Th1j61vUBPm5sPHEImIzWn+6LZ+OJQyw5MTQ0yIu9Jw4Bg8HqdFYie08cYls2BUWv82P7iUPszH4OD+JYQlSoX1L0KgogDrFTmQnWBgMREIfA2pVe7725lgiIQ+zE3niTketwxCES4OOW8W44HRCH2PG0GEd7G9aBOAS83J0OcQ+IOJZyJCX6FWd71oE4BFwc7T7as5l1IA6xAzsjfTydWQfiELC3NWWncw+IOJaQmhQWtNyddSAOAe4B6SWOvsGxP/tHZad2xoeErfYmC8XjmF80ny+skZ0yGKzOZCWQhfq/Vm5XtrV1DcpOJUaujAnzpwzF47BYrL4oqNYwyD0gXfxBWtHYWd/6l+xUZIjv1pg1xKH+fys5N7UcHtwD0kUcjW29FY2dslPB/p4pb60jDvXl3KwyWyyyUyfS42xMRuJQXPsfz+5UtstO+b3qmrU9gjjUd+5WjYZngh1LjXHS8T0gvcTRMzBaWP5IdsrDzeHw7ijiUN/Fb2unZuZlpw7vjvJwdSAOxT0bmbr+40PZKScH209S3yAO9V0pbRiZmJGdytq+wXeZC3Eobnxq9nJJveyUrY3xZEYccajvRllT/9CE7FTKltdXr/AgDsXNzi1cKKqVnTJaG05lJhCH+orvtXT1DctObYsNjgj2IQ7FLSyaz92q0TCot6/ydXqHtKzmyeOnA7JTceEBCRGBxKE4i8UqJ1/LV/mn9XR46Pf2eVVTd+3jHtmp8DXeO+JeIw71nc2r1DD1WWa80dpAHIr7taO/vK5DdmqVn0dqUhhxqC+3oGbRLH0PKHtvrJ0OXu2j9zg6eoa+/7lVdsrX02X/jg3Eob7z39yfm1+Unfp4z2ZnR1viUFzf4FjB3WbZKXcXhyPvRxOH+i4VP5icnpOdOpS8ydPNkTgU93xs+uoPjbJTTvY2x9NiiEN9V2//8nx0WnZq37bwFd6uxKG4yem5SyUPZKdsTMaTGfHEob6Cu829/4zJTsWu9ycO9c3NL35ZdJ91IA6x0orWjp4h1oE4BMwWi7ZHehCHLvxU93vzb3+zDsQhdjavikUgDrG6lp6qpm7WgTjEPs+vln+iB3HoQ8vTgbKaJ8QBMW2P9CAOXejqGy6+10IcELtQVDszt0AcEOgfmsgrayIOiF0uqR+fmiUOCIxMzFwpbSAOiF2783BweJI4IDA9O//Vd3XEAbHC8kcaXu1DHLqwoOnVPsShF9pe7UMcuqD51T7EoQsVjZ0Nrb3EAbGc/CrigFhDq5ZX+xCHfg6ParM+LgIRh7T27kENr/YhDr3QyT0gQ2ByLpsNTg4QB4gDxAHiAHGAOEAcIA4QB0AcIA4QB4gDxAHiAHGAOEAcIA6AOEAcIA4QB4gDxAHiAHGAOEAcIA6AOEAcIA4QB4gDxAHiAHGAOEAcAHGAOEAcIA4QB14i/wJKEmRn+mB48QAAAABJRU5ErkJggg==" alt="Nora" style="height:32px;width:32px;object-fit:contain;border-radius:9px" loading="eager">
     <div><b>Nora</b><small>Suite de Gestión</small></div>
   </div>
   <div class="skin-homage" id="skinHomageBadge" aria-live="polite" aria-label="Homenaje del skin"></div>
@@ -1656,6 +1662,11 @@ body.qg-zen-on{overflow:hidden}
 </section>
 
 <section class="view" id="view-listados">
+  <div class="chips" id="listadosTabs">
+    <span class="chip active" data-listados-pane="perfiles"><span class="b-ic" data-icon="list"></span>Perfiles</span>
+    <span class="chip" data-listados-pane="informes"><span class="b-ic" data-icon="filetext"></span>Informes</span>
+  </div>
+  <div class="listados-pane active" id="listados-pane-perfiles">
   <div class="card">
     <h2><span class="h-ic" data-icon="list"></span>Perfiles de listado</h2>
     <div class="row" style="gap:8px;margin-bottom:10px">
@@ -1693,6 +1704,36 @@ body.qg-zen-on{overflow:hidden}
     </div>
     <div id="lstStatus" class="status-line"></div>
     <div id="lstPreviewWrap" class="hidden" style="margin-top:14px"><label>Vista previa (<span id="lstPreviewCount">0</span>)</label><div class="dv-wrap" style="max-height:340px;margin-top:8px"><table class="dv-table" id="lstPreviewTable"></table></div></div>
+  </div>
+  </div>
+  <div class="listados-pane" id="listados-pane-informes">
+  <div class="listados-report-content" id="sp-informes">
+    <style>.infk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}.infk div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.infk b{display:block;font-size:20px}.infk span{font-size:11.5px;opacity:.75}.infbar{display:inline-block;width:90px;height:8px;border-radius:5px;background:rgba(128,128,128,.25);vertical-align:middle;overflow:hidden}.infbar i{display:block;height:100%;background:#2f7a4f}.infb{border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:5px 0}.infb summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.infb.ok{opacity:.55}.infb div{margin-top:6px;line-height:1.7;word-break:break-word;font-variant-numeric:tabular-nums}#infList{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;font-variant-numeric:tabular-nums;line-height:1.7;word-break:break-word}</style>
+    <div class="card"><h2><span class="tag">Informes</span> Archivo</h2>
+      <div class="row"><div class="field" style="max-width:420px"><label>Archivo</label><select id="infFile"></select></div></div>
+      <div class="hint" id="infMsg"></div></div>
+    <div class="card"><h2><span class="tag">Control</span> Números sin vender</h2>
+      <p class="hint">Se revisa desde el número inicial de Configuración ("Comienza en" 0 o 1) hasta el mayor N° cargado, o hasta el que indiques. Los que no están cargados dentro de ese rango son los sin vender.</p>
+      <div class="row"><div class="field" style="max-width:200px"><label>Hasta el N° (opcional)</label><input type="number" inputmode="numeric" id="infHasta" min="0" placeholder="mayor cargado"></div></div>
+      <label class="chk"><input type="checkbox" id="infExcl"><span>Contar como sin vender también los cargados como Sin Vender, Bajas o No Presentados</span></label>
+      <label class="chk"><input type="checkbox" id="infRanges"><span>Agrupar en rangos (en lista y al copiar)</span></label>
+      <div class="infk" id="infK"></div>
+      <div id="infBlocks"></div>
+      <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">Ver lista completa</summary><div id="infList" style="margin-top:6px"></div></details>
+      <div class="field" style="max-width:300px;margin-top:12px"><label>Consultar un número</label><input type="text" inputmode="numeric" id="infQ" placeholder="Ej.: 432"></div>
+      <div class="hint" id="infQres" style="margin-top:4px;font-size:13px"></div>
+      <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="infCopy">Copiar para enviar</button><button class="secondary" id="infXls">Exportar Excel</button><button class="secondary" id="infPdfF">Exportar PDF</button></div>
+    </div>
+    <div class="card hidden"><h2><span class="tag">Base de datos</span> Exportar</h2>
+      <div class="hint" id="dbSum"></div>
+      <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="dbSql">Descargar SQL</button><button class="secondary" id="dbSchema">Solo esquema</button></div>
+    </div>
+    <div class="card hidden"><h2><span class="tag">Informe</span> Resumen mensual para la institución</h2>
+      <div class="row"><div class="field" style="max-width:260px"><label>Mes de cobro</label><select id="infMes"></select></div></div>
+      <div id="infRep"></div>
+      <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="infPdfR">Armar informe (PDF)</button><button class="secondary" id="infCopyR">Copiar resumen</button></div>
+    </div>
+  </div>
   </div>
 </section>
 
@@ -1830,7 +1871,6 @@ body.qg-zen-on{overflow:hidden}
   <div class="chips" id="sTabs">
     <span class="chip" data-sp="month"><span class="b-ic" data-icon="target"></span>Mes</span>
     <span class="chip" data-sp="contados"><span class="b-ic" data-icon="gift"></span>Contados</span>
-    <span class="chip" data-sp="informes"><span class="b-ic" data-icon="filetext"></span>Informes</span>
     <span class="chip" data-sp="files"><span class="b-ic" data-icon="folder"></span>Archivos</span>
     <span class="chip" data-sp="hist"><span class="b-ic" data-icon="clock"></span>Historial</span>
     <span class="chip" data-sp="avisos"><span class="b-ic" data-icon="send"></span>Avisos</span>
@@ -1838,7 +1878,7 @@ body.qg-zen-on{overflow:hidden}
   <div class="sp" id="sp-contados">
     <style>.ctt{width:100%;border-collapse:collapse;font-size:13px}.ctt th,.ctt td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.ctt th{font-size:11.5px;opacity:.75}.ctt tr.ctwin td{background:rgba(47,122,79,.12)}.ctt input{padding:5px 7px}</style>
     <div class="card"><h2><span class="tag">Regalo</span> Sorteo de Contados</h2>
-      <p class="hint">El Nº Sorteo se completa automáticamente con los mismos 20 números y el mismo orden de la quiniela general del mes. El Nº Bono lo cargás manualmente.</p>
+      <p class="hint">El Nº Sorteo muestra los 20 números y el mismo orden de la quiniela general. El ganador se busca por el Nº Bono que cargás manualmente: ese número se compara con los números de la institución.</p>
       <div class="row"><div class="field" style="max-width:360px"><label>Institución</label><select id="ctFile"></select></div>
       <label class="chk" style="align-self:flex-end"><input type="checkbox" id="ctOnly"><span>Solo cuentan Contados y Medios Contados</span></label></div>
       <div class="hint" id="ctSourceInfo" style="margin-top:6px">Los números se toman de la quiniela seleccionada en Mes.</div>
@@ -1851,33 +1891,6 @@ body.qg-zen-on{overflow:hidden}
         <button class="secondary" id="ctCopy">Copiar ganadores</button>
         <button class="secondary" id="ctClear">Limpiar Nº Bono</button>
       </div>
-    </div>
-  </div>
-  <div class="sp" id="sp-informes">
-    <style>.infk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}.infk div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.infk b{display:block;font-size:20px}.infk span{font-size:11.5px;opacity:.75}.infbar{display:inline-block;width:90px;height:8px;border-radius:5px;background:rgba(128,128,128,.25);vertical-align:middle;overflow:hidden}.infbar i{display:block;height:100%;background:#2f7a4f}.infb{border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin:5px 0}.infb summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.infb.ok{opacity:.55}.infb div{margin-top:6px;line-height:1.7;word-break:break-word;font-variant-numeric:tabular-nums}#infList{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;font-variant-numeric:tabular-nums;line-height:1.7;word-break:break-word}</style>
-    <div class="card"><h2><span class="tag">Informes</span> Archivo</h2>
-      <div class="row"><div class="field" style="max-width:420px"><label>Archivo</label><select id="infFile"></select></div></div>
-      <div class="hint" id="infMsg"></div></div>
-    <div class="card"><h2><span class="tag">Control</span> Números sin vender</h2>
-      <p class="hint">Se revisa desde el número inicial de Configuración ("Comienza en" 0 o 1) hasta el mayor N° cargado, o hasta el que indiques. Los que no están cargados dentro de ese rango son los sin vender.</p>
-      <div class="row"><div class="field" style="max-width:200px"><label>Hasta el N° (opcional)</label><input type="number" inputmode="numeric" id="infHasta" min="0" placeholder="mayor cargado"></div></div>
-      <label class="chk"><input type="checkbox" id="infExcl"><span>Contar como sin vender también los cargados como Sin Vender, Bajas o No Presentados</span></label>
-      <label class="chk"><input type="checkbox" id="infRanges"><span>Agrupar en rangos (en lista y al copiar)</span></label>
-      <div class="infk" id="infK"></div>
-      <div id="infBlocks"></div>
-      <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600">Ver lista completa</summary><div id="infList" style="margin-top:6px"></div></details>
-      <div class="field" style="max-width:300px;margin-top:12px"><label>Consultar un número</label><input type="text" inputmode="numeric" id="infQ" placeholder="Ej.: 432"></div>
-      <div class="hint" id="infQres" style="margin-top:4px;font-size:13px"></div>
-      <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="infCopy">Copiar para enviar</button><button class="secondary" id="infXls">Exportar Excel</button><button class="secondary" id="infPdfF">Exportar PDF</button></div>
-    </div>
-    <div class="card hidden"><h2><span class="tag">Base de datos</span> Exportar</h2>
-      <div class="hint" id="dbSum"></div>
-      <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="dbSql">Descargar SQL</button><button class="secondary" id="dbSchema">Solo esquema</button></div>
-    </div>
-    <div class="card hidden"><h2><span class="tag">Informe</span> Resumen mensual para la institución</h2>
-      <div class="row"><div class="field" style="max-width:260px"><label>Mes de cobro</label><select id="infMes"></select></div></div>
-      <div id="infRep"></div>
-      <div class="btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="primary" id="infPdfR">Armar informe (PDF)</button><button class="secondary" id="infCopyR">Copiar resumen</button></div>
     </div>
   </div>
   <div class="sp" id="sp-month">
@@ -3376,7 +3389,7 @@ function renderProfiles(){
 document.getElementById('btnSaveProfile').onclick=()=>{const name=document.getElementById('profileName').value.trim();if(!name){notify('Poné un nombre','err');return;}const list=getProfiles();list.push({name,cfg:JSON.parse(JSON.stringify(CFG)),ts:Date.now()});saveProfiles(list);renderProfiles();document.getElementById('profileName').value='';notify('Perfil guardado','ok');};
 
 /* NAV */
-const TITLES={home:['Inicio','Resumen general y estado de los datos.'],grid:['Carga rápida','Planilla de carga.'],carga:['Carga de Datos','Cargá archivos y definí a qué secciones pertenecen.'],control:['Control','Control mensual, resumen y boletas que no llegaron.'],sorteos:['Sorteos','Quinielas, ganadores, PDF/JPG.'],pdf:['Generador de Informes PDF','Generá informes usando los datos ya cargados.'],dash:['Dashboard','Indicadores, tendencias y hallazgos.'],print:['Impresión por lotes','Seleccioná el reporte y controlá el progreso.'],datos:['Explorador','Más que una planilla.'],tasks:['Tareas','Gestor avanzado con Kanban, calendario y plantillas.'],listados:['Listados','Perfiles reutilizables.'],settings:['Configuración','Estilo, diseño, datos, perfiles y respaldos.']};
+const TITLES={home:['Inicio','Resumen general y estado de los datos.'],grid:['Carga rápida','Planilla de carga.'],carga:['Carga de Datos','Cargá archivos y definí a qué secciones pertenecen.'],control:['Control','Control mensual, resumen y boletas que no llegaron.'],sorteos:['Sorteos','Quinielas, ganadores, PDF/JPG.'],pdf:['Generador de Informes PDF','Generá informes usando los datos ya cargados.'],dash:['Dashboard','Indicadores, tendencias y hallazgos.'],print:['Impresión por lotes','Seleccioná el reporte y controlá el progreso.'],datos:['Explorador','Más que una planilla.'],tasks:['Tareas','Gestor avanzado con Kanban, calendario y plantillas.'],listados:['Listados','Perfiles reutilizables e informes.'],settings:['Configuración','Estilo, diseño, datos, perfiles y respaldos.']};
 const VIEW_ORDER=['home','carga','dash','datos','pdf','print','control','sorteos','listados','tasks','settings'];
 let navHistory=[],navIndex=-1;
 function setView(v,skipHistory){
@@ -3390,7 +3403,7 @@ function setView(v,skipHistory){
   if(v==='datos')setTimeout(renderDataViewer,50);
   if(v==='control')setTimeout(()=>{try{if(typeof window.noraControlSync==='function')window.noraControlSync(false);}catch(e){}},30);
   if(v==='tasks')setTimeout(renderTasks,30);
-  if(v==='listados')setTimeout(renderListados,50);
+  if(v==='listados')setTimeout(()=>{renderListados();if(document.getElementById('listados-pane-informes')?.classList.contains('active')&&window.renderInformes)window.renderInformes();},50);
   if(v==='print')setTimeout(renderReports,30);
   if(!skipHistory){if(navHistory[navIndex]!==v){navHistory=navHistory.slice(0,navIndex+1);navHistory.push(v);navIndex=navHistory.length-1;}updateNavBtns();}
   paintIcons();
@@ -4899,7 +4912,7 @@ const ctl=(m,f)=>((S.control[m]=S.control[m]||{})[f]=S.control[m][f]||{});
 const month=()=>$('cMonth').value;
 const sortedDraws=()=>[...S.draws].sort((a,b)=>b.date.localeCompare(a.date));
 const uid=()=>'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function tab(t){if(!['month','contados','informes','files','hist','avisos','diag','audit'].includes(t))t='month';S.cfg.tab=t;document.querySelectorAll('#sTabs .chip').forEach(c=>c.classList.toggle('active',c.dataset.sp===t));document.querySelectorAll('.sp').forEach(p=>p.classList.toggle('active',p.id==='sp-'+t));if(t==='month')renderMonth();if(t==='hist')renderHist();if(t==='contados'&&window.renderContados)window.renderContados();if(t==='informes'&&window.renderInformes)window.renderInformes();try{if(window.noraTabRender)window.noraTabRender(t);}catch(e){console.warn('noraTabRender',e);}}
+function tab(t){if(!['month','contados','files','hist','avisos','diag','audit'].includes(t))t='month';S.cfg.tab=t;document.querySelectorAll('#sTabs .chip').forEach(c=>c.classList.toggle('active',c.dataset.sp===t));document.querySelectorAll('.sp').forEach(p=>p.classList.toggle('active',p.id==='sp-'+t));if(t==='month')renderMonth();if(t==='hist')renderHist();if(t==='contados'&&window.renderContados)window.renderContados();try{if(window.noraTabRender)window.noraTabRender(t);}catch(e){console.warn('noraTabRender',e);}}
 window.tab=tab;
 $('sTabs').onclick=e=>{const c=e.target.closest('.chip');if(c)tab(c.dataset.sp);};
 const dz=$('sDz'),fi=$('sFile');
@@ -5288,12 +5301,16 @@ $('cN').onchange=e=>{S.cfg.n=Math.max(1,Math.min(20,+e.target.value||20));save()
     return map;
   }
   function rowData(f,d,i,h,a){
-    const num=num3(d&&d.nums&&d.nums[i]),bono=String(a.bonos[i]||'').replace(/\D/g,'');
-    const p=num?(h[num]||[])[0]||null:null;
-    const noPresentado=p&&isNoPresentadosPerson(p);
-    const counted=p&&isContado(p.sit);
+    // Nº Sorteo conserva el orden oficial de la quiniela general.
+    // El ganador se determina exclusivamente buscando el Nº Bono ingresado.
+    const num=num3(d&&d.nums&&d.nums[i]);
+    const bono=String(a.bonos[i]||'').replace(/\D/g,'');
+    const lookup=num3(bono);
+    const p=lookup?(h[lookup]||[])[0]||null:null;
+    const noPresentado=!!(p&&isNoPresentadosPerson(p));
+    const counted=!!(p&&isContado(p.sit));
     const eligible=!!(p&&!noPresentado&&(!only()||counted));
-    return {pos:i+1,num,bono,p,eligible,noPresentado,counted};
+    return {pos:i+1,num,bono,lookup,p,eligible,noPresentado,counted};
   }
   function paintRow(tr,r){
     const set=(selector,value)=>{const el=tr.querySelector(selector);if(el)el.textContent=value==null?'':String(value);};
@@ -5302,8 +5319,8 @@ $('cN').onchange=e=>{S.cfg.n=Math.max(1,Math.min(20,+e.target.value||20));save()
     ['.cta','.ctm','.ctd','.cts','.ctl'].forEach(c=>set(c,''));
     tr.classList.toggle('ctwin',r.eligible);
     if(r.p){set('.cta',r.p.ape);set('.ctm',r.p.nom);set('.ctd',r.p.dom);set('.cts',r.p.sit);set('.ctl',r.p.loc);}
-    let state='Sin número';
-    if(r.num){if(!r.p||r.noPresentado)state='Sin ganador';else if(only()&&!r.counted)state='No es contado';else state='Ganador';}
+    let state='Sin Nº Bono';
+    if(r.bono){if(!r.p||r.noPresentado)state='Sin coincidencia';else if(only()&&!r.counted)state='No es contado';else state='Ganador';}
     const badge=tr.querySelector('.cte');if(badge)badge.innerHTML=r.eligible?'<span class="pill ok">Ganador</span>':`<span class="pill pend">${state}</span>`;
     set('.ctsum',r.num?`Nº Sorteo ${r.num} · Nº Bono ${r.bono||'—'}${r.p?' · '+[r.p.ape+' '+r.p.nom,r.p.dom,r.p.sit,r.p.loc].filter(x=>String(x||'').trim()).join(' · '):''}`:'Esperando número del sorteo general');
     return r.eligible?1:0;
@@ -5315,7 +5332,7 @@ $('cN').onchange=e=>{S.cfg.n=Math.max(1,Math.min(20,+e.target.value||20));save()
       document.querySelectorAll('#ctBody tr[data-i]').forEach((tr,i)=>{
         const r=rowData(f,d,i,h,a);if(r.num)filled++;win+=paintRow(tr,r);
       });
-      $('ctSourceInfo').textContent=`Quiniela general: ${d.name} · ${fdate(d.date)}. Nº Sorteo toma los primeros 20 puestos en el mismo orden.`;
+      $('ctSourceInfo').textContent=`Quiniela general: ${d.name} · ${fdate(d.date)}. El Nº Sorteo conserva el orden oficial; el ganador se busca por Nº Bono.`;
     }else{
       document.querySelectorAll('#ctBody tr[data-i]').forEach(tr=>{
         const bono=tr.querySelector('.ctbono');if(bono)bono.value=a.bonos[+tr.dataset.i]||'';
@@ -5363,9 +5380,9 @@ $('cN').onchange=e=>{S.cfg.n=Math.max(1,Math.min(20,+e.target.value||20));save()
   function makeContadosRows(f,d,count){const a=store(f),h=holders3(f);return d.nums.slice(0,count).map((raw,i)=>rowData(f,d,i,h,a));}
   const ctFileBase=(f,d,ext)=>zipSafeName(`Regalo Contado Sale Si o Si - ${f.title} - ${d.name} - ${d.date}`)+'.'+ext;
   function contadosJpg(f,d,rows){
-    const st=ST(),scale=2,headers=['#','Nº Sorteo','Nº Bono','Apellido','Nombre','Domicilio','Situación','Localidad','Estado'];
-    const values=rows.map(r=>[r.pos,r.num||'—',r.bono||'—',r.p?r.p.ape:'',r.p?r.p.nom:'',r.p?r.p.dom:'',r.p?r.p.sit:'',r.p?r.p.loc:'',r.eligible?'Ganador':(r.p?(r.noPresentado?'Sin ganador':'No es contado'):'Sin ganador')]);
-    const ctxMeasure=document.createElement('canvas').getContext('2d'),font=`${st.font},Carlito,Arial,sans-serif`,widths=[34,74,74,115,105,185,90,100,90];
+    const st=ST(),scale=2,headers=['#','Nº Sorteo','Nº Bono','Apellido','Nombre','Domicilio','Situación','Localidad'];
+    const values=rows.map(r=>[r.pos,r.num||'—',r.bono||'—',r.p?r.p.ape:'',r.p?r.p.nom:'',r.p?r.p.dom:'',r.p?r.p.sit:'',r.p?r.p.loc:'']);
+    const ctxMeasure=document.createElement('canvas').getContext('2d'),font=`${st.font},Carlito,Arial,sans-serif`,widths=[34,74,74,115,105,185,90,100];
     ctxMeasure.font=`italic ${st.size}px ${font}`;
     values.forEach(row=>row.forEach((value,i)=>{widths[i]=Math.max(widths[i],Math.min(250,Math.ceil(ctxMeasure.measureText(String(value??'')).width)+14));}));
     const x=[0];widths.forEach(w=>x.push(x[x.length-1]+w));const W=x[x.length-1],top=112,headH=24,rowH=22,H=top+headH+Math.max(rows.length,1)*rowH+14;
@@ -5386,10 +5403,10 @@ $('cN').onchange=e=>{S.cfg.n=Math.max(1,Math.min(20,+e.target.value||20));save()
     const st=ST(),{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),W=doc.internal.pageSize.getWidth();
     doc.setFontSize(17);doc.text('Regalo Contado Sale Si o Si',14,16);doc.setFontSize(11);doc.text(f.title,14,23);doc.setFontSize(9.5);doc.text('Quiniela: '+d.name,14,29);doc.text('Fecha: '+fdate(d.date),14,34);
     if(logoImg&&st.logo){try{const z=Math.min(25/logoImg.width,19/logoImg.height);doc.addImage(st.logo,st.logo.startsWith('data:image/png')?'PNG':'JPEG',W-14-logoImg.width*z,8,logoImg.width*z,logoImg.height*z);}catch(e){}}
-    const head=['#','Nº Sorteo','Nº Bono','Apellido','Nombre','Domicilio','Situación','Localidad','Estado'];
-    const body=rows.map(r=>[r.pos,r.num||'—',r.bono||'—',r.p?r.p.ape:'',r.p?r.p.nom:'',r.p?r.p.dom:'',r.p?r.p.sit:'',r.p?r.p.loc:'',r.eligible?'Ganador':(r.p?(r.noPresentado?'Sin ganador':'No es contado'):'Sin ganador')]);
-    const width= W-28;const fixed=[9,18,18,31,27,56,25,30,22];const total=fixed.reduce((a,b)=>a+b,0),factor=width/total,columns={};head.forEach((_,i)=>columns[i]={cellWidth:fixed[i]*factor,halign:i<3?'center':'left'});
-    doc.autoTable({startY:40,theme:'grid',head:[head],body,styles:{fontSize:8,cellPadding:1.5,lineColor:[190,190,190],lineWidth:.15,textColor:0,overflow:'linebreak'},headStyles:{fillColor:hexRgb(st.head),textColor:lum(st.head)>.6?0:255,fontStyle:'bold'},alternateRowStyles:st.zebra?{fillColor:[242,242,242]}:{},columnStyles:columns,didParseCell:h=>{if(h.section==='body'&&!rows[h.row.index].eligible){h.cell.styles.textColor=[176,0,0];if(h.column.index<3||h.column.index===8)h.cell.styles.fontStyle='bold';}}});
+    const head=['#','Nº Sorteo','Nº Bono','Apellido','Nombre','Domicilio','Situación','Localidad'];
+    const body=rows.map(r=>[r.pos,r.num||'—',r.bono||'—',r.p?r.p.ape:'',r.p?r.p.nom:'',r.p?r.p.dom:'',r.p?r.p.sit:'',r.p?r.p.loc:'']);
+    const width= W-28;const fixed=[9,18,18,31,27,56,25,30];const total=fixed.reduce((a,b)=>a+b,0),factor=width/total,columns={};head.forEach((_,i)=>columns[i]={cellWidth:fixed[i]*factor,halign:i<3?'center':'left'});
+    doc.autoTable({startY:40,theme:'grid',head:[head],body,styles:{fontSize:8,cellPadding:1.5,lineColor:[190,190,190],lineWidth:.15,textColor:0,overflow:'linebreak'},headStyles:{fillColor:hexRgb(st.head),textColor:lum(st.head)>.6?0:255,fontStyle:'bold'},alternateRowStyles:st.zebra?{fillColor:[242,242,242]}:{},columnStyles:columns,didParseCell:h=>{if(h.section==='body'&&!rows[h.row.index].eligible){h.cell.styles.textColor=[176,0,0];if(h.column.index<3)h.cell.styles.fontStyle='bold';}}});
     if(st.seal){doc.setFontSize(5);doc.setTextColor(222);doc.text(code(f,d),W-14,doc.lastAutoTable.finalY+4,{align:'right'});doc.setTextColor(0);}
     return doc.output('blob');
   }
@@ -11822,7 +11839,7 @@ button,select,input,textarea,label,summary,.chip,[role=button]{touch-action:mani
   $('infPdfF').onclick=()=>{if(faltInfo)pdfFaltantes();};
   $('infPdfR').onclick=()=>{if(cur)pdfReport();};
   $('infCopyR').onclick=()=>{if(cur){buildReport();copy(reportText());}};
-  window.addEventListener('nora:data-updated',()=>{if(document.querySelector('#view-sorteos.active')&&document.getElementById('sp-informes').classList.contains('active'))load();});
+  window.addEventListener('nora:data-updated',()=>{if(document.querySelector('#view-listados.active')&&document.getElementById('listados-pane-informes')?.classList.contains('active'))load();});
 })();
 </script>
 
@@ -12124,8 +12141,8 @@ CREATE INDEX IF NOT EXISTS ix_control_cobrador ON control (campania_id, cobrador
       const m=await currentModel();if(!m)return notify('No hay un archivo cargado','warn');download(toSQL(m),'nora_'+slug(m.campania.id)+'.sql');notify('SQL descargado','ok');}
     catch(err){notify('No se pudo exportar: '+(err.message||err),'err');}});
   document.addEventListener('change',e=>{if(e.target&&e.target.id==='infFile')setTimeout(paintDb,400);});
-  const obs=new MutationObserver(()=>{const p=$('sp-informes');if(p&&p.classList.contains('active'))paintDb();});
-  const spi=$('sp-informes');if(spi)obs.observe(spi,{attributes:true,attributeFilter:['class']});
+  const obs=new MutationObserver(()=>{const p=$('listados-pane-informes');if(p&&p.classList.contains('active')&&document.querySelector('#view-listados.active'))paintDb();});
+  const spi=$('listados-pane-informes');if(spi)obs.observe(spi,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 
@@ -12520,5 +12537,23 @@ CREATE INDEX IF NOT EXISTS ix_control_cobrador ON control (campania_id, cobrador
   boot();
 })();
 </script>
+<script id="nora-listados-pane-switch">
+(function(){
+  const tabs=document.getElementById('listadosTabs');
+  if(!tabs)return;
+  function activate(name){
+    if(!['perfiles','informes'].includes(name))name='perfiles';
+    tabs.querySelectorAll('[data-listados-pane]').forEach(el=>el.classList.toggle('active',el.dataset.listadosPane===name));
+    document.querySelectorAll('#view-listados .listados-pane').forEach(el=>el.classList.toggle('active',el.id==='listados-pane-'+name));
+    if(name==='informes'&&typeof window.renderInformes==='function')window.renderInformes();
+  }
+  tabs.addEventListener('click',e=>{
+    const b=e.target.closest('[data-listados-pane]');
+    if(b)activate(b.dataset.listadosPane);
+  });
+  window.noraSetListadosPane=activate;
+})();
+</script>
+
 </body>
 </html>
